@@ -1,0 +1,22 @@
+# Environnements virtuels et caches Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Données et modèles privés (partagés par lien privé, exclus du dépôt Git)
+dataset/participant_*/
+dataset/*/*.png
+models/*.joblib
+models/*.pkl
+
+# Captures temporaires locales
+captures/*.png
+
+# Fichiers système et éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
