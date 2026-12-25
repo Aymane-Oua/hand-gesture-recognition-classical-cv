@@ -317,8 +317,6 @@ def main() -> None:
         },
         model_path,
     )
-    print(f"Tableau CSV : {csv_path}")
-    print(f"Tableau Markdown : {md_path}")
     print(f"Modèle final ({config.FINAL_MODEL_NAME}) sauvegardé : {model_path}")
 
 

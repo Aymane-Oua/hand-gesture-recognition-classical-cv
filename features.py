@@ -24,6 +24,7 @@ from skimage.exposure import rescale_intensity
 from skimage.feature import hog
 
 import config
+from dataset_provenance import image_provenance, load_provenance, validate_png
 
 HOG_PARAMS: Dict[str, object] = dict(config.HOG_PARAMS)
 EXPECTED_SHAPE: Tuple[int, int] = (config.SILHOUETTE_SIZE, config.SILHOUETTE_SIZE)
@@ -118,6 +119,7 @@ def load_dataset(
     participants: List[str] = []
     paths: List[Path] = []
 
+    provenance = load_provenance(root_path)
     for participant_dir in sorted(root_path.glob("participant_*")):
         if not participant_dir.is_dir():
             continue
@@ -126,15 +128,12 @@ def load_dataset(
             if not gesture_dir.is_dir():
                 continue
             for path in sorted(gesture_dir.glob("*.png")):
-                img = cv2.imread(str(path), cv2.IMREAD_GRAYSCALE)
-                if img is None:
-                    raise ValueError(f"Image illisible : {path}")
+                if image_provenance(path, root_path, provenance)[0] != "real":
+                    continue
+                img, status = validate_png(path, strict_size=strict_size)
+                if status != "valide":
+                    raise ValueError(f"Image invalide ({status}) : {path}")
                 if img.shape != EXPECTED_SHAPE:
-                    if strict_size:
-                        raise ValueError(
-                            f"Dimension invalide pour {path} : {img.shape} "
-                            f"(attendu {EXPECTED_SHAPE})."
-                        )
                     img = cv2.resize(
                         img, EXPECTED_SHAPE, interpolation=cv2.INTER_NEAREST
                     )

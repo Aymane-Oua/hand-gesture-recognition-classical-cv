@@ -1,21 +1,69 @@
-# Environnements virtuels et caches Python
+# Environnements et caches Python
+.venv/
+venv/
+env/
 __pycache__/
 *.py[cod]
 *$py.class
-.venv/
-venv/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.coverage
+htmlcov/
 
-# Données et modèles privés (partagés par lien privé, exclus du dépôt Git)
-dataset/participant_*/
-dataset/*/*.png
+# Données privées, téléchargements locaux et exemples générés
+dataset/
+dataset_public/
+synthetic_examples/
+captures/
+
+# Modèles binaires locaux ; la documentation models/ reste publiable
+models/**/*.joblib
+models/**/*.pkl
+models/**/*.pickle
 models/*.joblib
 models/*.pkl
+models/*.pickle
 
-# Captures temporaires locales
-captures/*.png
+# Secrets locaux
+.env
+.env.*
+!.env.example
 
-# Fichiers système et éditeurs
+# Archives de captures et anciennes copies du manifeste
+results/*.zip
+results/**/*.zip
+results/*.7z
+results/*.tar
+results/*.gz
+results/provenance_avant_*.csv
+
+# Galeries locales : elles dépendent du dataset non publié
+results/*.html
+
+# Diagnostics pouvant contenir des images de webcam personnelles
+results/capture_*.png
+results/flux_*.png
+results/capture_*.jpg
+results/flux_*.jpg
+
+# Originaux conservés localement : chemins personnels dans leur contenu
+results/audit_manifest_apres_suppression.md
+results/verification_5_labels.md
+results/evaluation_officielle_metadata.json
+
+# Fichiers temporaires, verrous et journaux
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*.log
+.capture.lock
+~$*
+
+# Système et éditeurs
 .DS_Store
 Thumbs.db
 .vscode/

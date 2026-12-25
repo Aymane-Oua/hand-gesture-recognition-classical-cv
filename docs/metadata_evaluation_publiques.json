@@ -1,0 +1,3887 @@
+{
+  "verdict": "ÉVALUATION RÉUSSIE",
+  "started_at_utc": "2026-12-25T22:26:20.490591+00:00",
+  "completed_at_utc": "2026-12-25T22:26:34.405941+00:00",
+  "participant_test": "participant_03",
+  "n_test": 250,
+  "counts_by_class": {
+    "fist": 50,
+    "one_finger": 50,
+    "two_fingers": 50,
+    "open_hand": 50,
+    "thumbs_up": 50
+  },
+  "counts_by_session": [
+    {
+      "session": "session1",
+      "gesture": "fist",
+      "count": 25
+    },
+    {
+      "session": "session1",
+      "gesture": "one_finger",
+      "count": 25
+    },
+    {
+      "session": "session1",
+      "gesture": "open_hand",
+      "count": 25
+    },
+    {
+      "session": "session1",
+      "gesture": "thumbs_up",
+      "count": 25
+    },
+    {
+      "session": "session1",
+      "gesture": "two_fingers",
+      "count": 25
+    },
+    {
+      "session": "session2",
+      "gesture": "fist",
+      "count": 25
+    },
+    {
+      "session": "session2",
+      "gesture": "one_finger",
+      "count": 25
+    },
+    {
+      "session": "session2",
+      "gesture": "open_hand",
+      "count": 25
+    },
+    {
+      "session": "session2",
+      "gesture": "thumbs_up",
+      "count": 25
+    },
+    {
+      "session": "session2",
+      "gesture": "two_fingers",
+      "count": 25
+    }
+  ],
+  "test_images": [
+    {
+      "path": "participant_03/fist/participant_03_fist_session1_20261225_144115_0002.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "0881863686b5e8bf23dda719981c6bc15bcb7e4c66783bb0d9ec9383bc759038"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session1_20261225_144117_0003.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "81f58c05a188fa1c079739f1f9944fcebf72308feed53ad4eaa2904e23947d26"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session1_20261225_144121_0004.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "5bfd743944e3a79fefb68ff67a8372ff6693ad9818ccabad8ffda310984b80ae"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session1_20261225_144129_0005.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "3f122127ad2c04c11902f742690255acf4322e2bdf2ff6774ce55e3335118d4c"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session1_20261225_144136_0006.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "098c67ae94a7c541614866050ba2eb264f956c8a3d1f4c237902c7bf8e049392"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session1_20261225_144141_0007.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "10fc8d40f01226eb160d254c285e461a79986a3f7b078667b613092bf8d66b11"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session1_20261225_144144_0008.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "2ff9858f0ab1c2deacb92ac9ec91e785002f4fa73d1bef3f7a8c9fd4ca3f7d7a"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session1_20261225_144146_0009.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "94621f7732760b0621bfa0b14c0f95267335add76389d2c4add3ebf8401c1ce9"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session1_20261225_144150_0010.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "f0bd69db0d7a63acfe2017b09da7271a2d8d054e332defd43271abde7b3c54ea"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session1_20261225_175749_0000.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "19a489a7ebb2bfb6fca3abbf57589dc21733206ef44412825b1a17c6879468c6"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session1_20261225_175806_0001.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "a5725f32592eeb90d350310ed8fe6cfba74413a525dd83c9d692a00bcaa38e2a"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session1_20261225_175809_0002.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "0781651deca18d622d50dfbb0f6889ce7e0102598f815eb3a4a74ffcff418f57"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session1_20261225_175811_0003.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "5b7626f0931f48b18b80c4d96145c07f092ce8c949c3caea13eabb70f43611bd"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session1_20261225_175813_0004.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "847726f973e722d13bbeed351f1ec0bad96e64c8a6b7e17c81c4b2502c456f47"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session1_20261225_200510_0000.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "33c96e19d1639f765b95efe7c1562b345db80f082106cf27179b06294aa5391f"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session1_20261225_200514_0001.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "4a61916ad2c1d81875a44e7adb83fb5e27f601d5dbe659d72c6207c914ac4037"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session1_20261225_200518_0002.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "4df7526149224ced5a8e71263823ada385a2fe0f78bf1802f5b05bd4adff8f1d"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session1_20261225_200535_0006.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "a2e064d5cc3b26d3340d61a5ee6619db274eeb4c770a3ca48e72518f8edb5a74"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session1_20261225_200537_0007.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "555f8cda9b3edfb1cf92b460c3138a6cfb103c060f33231a4e4353b2199d3353"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session1_20261225_200541_0008.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "15472d8de1cae0923284b313811592ea73a7ae8c492e448ce4c2b145dfc66141"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session1_20261225_200545_0009.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "87258774760041a8419512c1e50a83dfd1f46d7588bedc2d2140ee8530d92e3f"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session1_20261225_200550_0010.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "0cb64d7f9a45d80de9cfe4c31fcfe9259e3605813daafdb7a704c756bf4c20c6"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session1_20261225_231010_0000.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "a0c78a2bb577eff26dc75b847b4bef2f239abd6d4ffcbc2f5d2f9e19151fcedd"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session1_20261225_231013_0001.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "74a4c82055a6242038fa0938e23160a4db57bada5191a14d64f09198e1bc43c7"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session1_20261225_231017_0002.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "d146bfb4bae6db3d3bbf67b6247ccdc9de422c5eaea9072b1a31ec7cf00953f9"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session2_20261225_145710_0000.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "d4eeb97c294c0640c3ab6af4586b5fbb886eb1c3ee17f418c460cc488b36f72d"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session2_20261225_145712_0001.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "6f6946892f453af81e351105cb3407ca4a58e1894adc7558ac40da591b6bb953"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session2_20261225_145713_0002.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "c55845a67b37a5c0b97adbc131e0af434bb9e24900a51fdcb2ba24e39988058e"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session2_20261225_145714_0003.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "8f4d1b6bd03f1e444bf44820b375e6ebc25f963dbf4040ebf50739a49602adb0"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session2_20261225_145715_0004.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "f02a8dbeee72f92b4ac544c555fa31d7d6f695ed2aaca03c4ab6004f2ed4ba87"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session2_20261225_145718_0006.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "eb3b0f25879b9ae1fb9d85b78d2ebcac8ab083cdf413451b88bdbdb026dd5a0f"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session2_20261225_145719_0007.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "0deb71cf6f5cfdd8f19a23b34b27644114b8f855686e0b0aca4272b1add4cb4f"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session2_20261225_145720_0008.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "4f760a9a7bf755b46683700be1e26b935e54c92713a9b0c4709ba08f13be4d62"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session2_20261225_145727_0009.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "5196f67a89ddc8c4c7f8ca8bc17549d5d3aade6e52155ec4d6f93c00c5b3f691"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session2_20261225_145728_0010.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "e27a8d9d0aa2f6d7e60b2153d8347585fe089389b3d3878260675af7cd002bc0"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session2_20261225_145729_0011.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "53e8ab492912de2813ccd77d0b7d78e4933efdeb7d71c2ed8f8677bda3d8b3e3"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session2_20261225_145730_0012.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "0e44b8417626762addbce8510488009d5eb1640114ecb60c774a82ad60d09146"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session2_20261225_145731_0013.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "984619b79d4edaf352e4bd9476a01054f784a7a845bac8e600568aa20f233761"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session2_20261225_145732_0014.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "d149ba5cfd0af03ad4901fc9cc934ef599238d9000cb6bbd33cd45b8806fec24"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session2_20261225_145733_0015.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "7573cae84584ff84c2dd00514cfae277d2ca4683a89190831bc5a46755a7e5e9"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session2_20261225_145734_0016.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "64ef51b2bdd6d23d1c4790140db280ffc235e05d54b22b01fb1c78766167c3b3"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session2_20261225_145735_0017.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "00c7978d42edf0fc58f312a1b4a9c84a9ef112f84af57b1eeb4b5e49c08f2de8"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session2_20261225_145736_0018.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "6ab2fe84da6738093118d12761a1c49508902624eadc5a1f56aa07c6ea7f74f6"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session2_20261225_145737_0019.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "0b36a2e385ab1a0e085c19bd0bb8cd69ce9ba0777e6bb5925d348355ebc7a17c"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session2_20261225_145737_0020.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "513a7c1c44c1bb66439781851bb48b3bf6313f95d8b981a1425a8a41f576451b"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session2_20261225_145738_0021.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "76e34d796d356fad49fc2b9dfabd949567ca590b163d41b0ef15f4f080f0bcea"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session2_20261225_145739_0022.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "707c1e4882d90da7b2daf163487a35f627a971978b9132454a98a1ab8a651768"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session2_20261225_145740_0023.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "09560dc67d4c12b17c74a8476758d88c320bc579f347867732a0235200132897"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session2_20261225_145742_0024.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "93c0cb37bcdcbffa15f4e9d9a237b03e222bd0098ce081ca71f2072e62b48327"
+    },
+    {
+      "path": "participant_03/fist/participant_03_fist_session2_20261225_175951_0000.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "fist",
+      "origin": "real",
+      "sha256": "c6d7bb64d5e4de312f224937958e08b35dd3dd5a756524bff4de101418be05bc"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session1_20261225_144311_0025.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "0e9fb81a53e4f7ec9eb52ce491c41ed876729f6da3711c10d29bfcb48fa3ab95"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session1_20261225_144314_0026.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "7a2da53b6984cbecd7d83d4ad7f22f7a99ff7d1d929bcccb6c345b4160355410"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session1_20261225_144315_0027.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "9d9d34dddb8be5f8ad8a7ee437b05f2c851de12a0bc0acf1caa06669d3723d63"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session1_20261225_144318_0028.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "fad42bc2aee2855e558e573e3515f6cfa6b3ebe0307efde345c12b829e7e950e"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session1_20261225_144323_0029.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "6afb563660178de4dcaeaa090f7ffc2f4669937ac5642ff22d007174796d1474"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session1_20261225_144324_0030.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "95adb2db65a639e80cf0157eaf9f6edfffe77a88a5009bb00627d4cd00dfadef"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session1_20261225_144325_0031.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "885ca22de65f7ec17de609a33e430a46783a2f446e4d24a2adb825b952af5764"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session1_20261225_144328_0032.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "d38567688c49b4904ec32a1bd13e456ebd633d90b88285ab11af9fafdf477fe1"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session1_20261225_144331_0033.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "118cdbbc998d5bbee3b5062772bea3438d3663f3f33c0e406e5cf01af482c795"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session1_20261225_144338_0034.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "6d1610e8133025ed26691df02375eb0eea4d529f5e02fb1485036ae1e51c3849"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session1_20261225_144340_0035.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "e5df01c108e14dbc9bc302a6176d12c7ec5daed138e5c3e1c1e58524a5d63ea5"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session1_20261225_144341_0036.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "816909b976c66f944c95e492fe6426e3cb33a78668a8c6232b7b6e1fa04477ac"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session1_20261225_144341_0037.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "6c527d98580bfc10e9b339f3f7a94bd9d045370421a93d2226ee38fd6139cebd"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session1_20261225_144342_0038.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "34cf09312ee51ef66fad70af8d9392fbde23b9d6bb51967a1a154f14ba6d588e"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session1_20261225_144346_0039.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "1c1dd69cbc4fe3a8004218697f8a349537e83d85c5369fe1f2821ab44736e2e9"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session1_20261225_144346_0040.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "28951c5a24743c3388e5c67a046a1b8ad599c20efc42a287e341f379ba570056"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session1_20261225_144347_0041.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "6f6c57164c430db91807d4eac3f7ede35b07a8e4ce60c34b827b474425876d0e"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session1_20261225_144348_0042.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "9f75fe94ef58d0d61cd264173ecd2672bf1cadea39906d0bb25aaa9d1a2f67c2"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session1_20261225_144349_0043.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "4a3dbcc4412f51e2584e1dde227b4fba2a62190b3b5d87748de96f096e8b5948"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session1_20261225_144352_0044.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "38bcae211b5ec835f639e7c011e590428aa35e0895a7593a49646d67f9345ef8"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session1_20261225_144353_0045.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "41b826a934c0962cb66f22ccfffaea33f870f016b6aa66e87d0eefd3515a3494"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session1_20261225_144354_0046.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "f7d5f34a11dc0175912660a6c3381daa3e6b6c14213a2550f60c09ce8123bd78"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session1_20261225_144354_0047.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "d4b8c0937566d4d3955c468eddf70193d0057f0990ea9308e19d47bb3e2cb004"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session1_20261225_144355_0048.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "9e314077ed258e82d91104d6edbadc62976e9f12ec7e1ff260d3fa086b5764c0"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session1_20261225_144356_0049.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "0f8b2e6b69d7feea3d1b62e618c6cdaeea46333557d12b25a6ebb42830f8da77"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session2_20261225_145748_0027.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "0236d675d05f1017edc93a72db15639cbf0b5dd864b8a04da64c6564f056da53"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session2_20261225_145749_0028.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "3e596a1fefd71bb305a7b615255e796dc8482959bcfd28cd082ae21de02bab94"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session2_20261225_145749_0029.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "10d0477e5931a54362dbdb67c5df87b8ba2739dc89854a5741f86fba0d9a00d6"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session2_20261225_145750_0030.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "169ad371c223681c75ffdb2dceeaf03bb641df9771d7a148e09d7aeb6d122f5c"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session2_20261225_145751_0031.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "d7483c8520179f44fd80f570843cabddef73a7e95b65eae4015b240f56a93e1d"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session2_20261225_145753_0032.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "a6791cfd7ebb4afd9f03a8d95365968907205738c481e0e05c745b9025f6cd30"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session2_20261225_145754_0033.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "99884062d49ba54ce942b35aaa31f9c0f2bade760b2bfd933905454eefdc8da7"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session2_20261225_145755_0034.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "5c8e1898bdfbb73d7a9c15be05384646d8128f4322bb0ef9ad63ad901f562816"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session2_20261225_145755_0035.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "11f447508281e4a6cb3a35bce5cd44897f83a0344c5549c59843a935e9f9c979"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session2_20261225_145756_0036.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "dfd1049a1d28ca4f8b7f7a97b13317784c0ec355a0dc24d6dad96e3db7277b06"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session2_20261225_145800_0038.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "e3e608054360bc5a44d1fb69f4b4cc9f50f358b130f5319cb4f809e47cf78fdd"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session2_20261225_145805_0042.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "bc9ef96b8940dd9a73dd17acce591db2024ba4e011d00598a618d04ef5cfb66d"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session2_20261225_145806_0043.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "0babb610ed72f99617954034ca69c80c72c6d6b2337dac82fb74f50cc00da4fe"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session2_20261225_145807_0044.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "d41f54d397ef47497df26d6cf7f6b91c72e8a82e9d2ec45a5f9cf7bb126e2ef1"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session2_20261225_145807_0045.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "84f07d98bc6f59216e38277163bd99ab1ff402e45ddae6de27a370fc3f379101"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session2_20261225_145808_0046.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "48d9d0c16c2e20e8e5ac58dd66e7a9f63436e0b6515e5ad16aa0be60a0d621c9"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session2_20261225_145808_0047.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "c0461df760ff7a0e76aac240bbd5c51a2da2ca45bca2bade93e34f3bd54e2150"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session2_20261225_145809_0048.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "5f1457d8b5c8fdec30d419f9a8f9516db952a89d158543bf26dd100823208b69"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session2_20261225_145811_0049.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "89a4a81fac488b5a7effdc06f697e6a32184f0b020ae450b3f24730778ddb5d8"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session2_20261225_175956_0001.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "6c69e2d467dc59ac01b9ee9754480b7716990040128a19a3cc2b29870326c765"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session2_20261225_180000_0002.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "271cf5923d937822658ec9fedc49ba7536d0bafcf733a7ffb2c338b60726c830"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session2_20261225_180003_0003.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "0fa4e6e5d787ddd310a4b411c338a1c690a129654adadbbe0ba6fc473c6d79a6"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session2_20261225_180006_0004.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "aa691a29c430d217dacf99fed77d4ffa24e6e2e48d926664f319cc3dd55a298e"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session2_20261225_180009_0005.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "bbe688b90b748cfcca4e7b0f964ab2e6c30744a66cb531e5630d56ebbd7b11ed"
+    },
+    {
+      "path": "participant_03/one_finger/participant_03_one_finger_session2_20261225_180010_0006.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "one_finger",
+      "origin": "real",
+      "sha256": "3ad2782b837416eab80da8622ba4ea5a24d5da357cca8fb7c3d527a81d83a09f"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session1_20261225_144404_0050.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "95b2f8c536ffbbc2f7b2bfc1d3b22946b9541f9ac37df06b3f2d770ef8a964b3"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session1_20261225_144405_0051.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "3238eba559c3089788b9f5800c29add447e69d2e5136fde43f7c22e4da6d116f"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session1_20261225_144407_0052.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "233e7b1f8193a0c5704fb7bb30923978cf06cac53ce8fdadd34d39fdfab66aff"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session1_20261225_144408_0053.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "ce48d8a849253b6200c070b1f8a08ab651d67a7bc648b0b586ae904afb41ce67"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session1_20261225_144409_0054.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "f102d469ee9ed65a9d8cc146dec3fefe793bdd4e5c6416690b90177297573888"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session1_20261225_144412_0055.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "e063d8814f7ed473a1750965fd7b5c02cc1ea9b58b5ae8f874858e09c7298cfb"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session1_20261225_144413_0056.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "90a3308bfcbb83b42654057bd9fcf10735d71b97c5d1a1d2206673c0e2121db2"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session1_20261225_144419_0059.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "ff6c2be9c723f5466b0eef71db1ed85e4c8f24c91f703f485987b07ec19f8562"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session1_20261225_144420_0060.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "e0c63cb217ac957ef39ffc0eaa974596553d97c353a9024536508749b2ad27a2"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session1_20261225_144422_0062.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "bf26f2671b0f61b261df4bb23e1be9e470763d54ba2c5889c204d60b2e7b9b8e"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session1_20261225_144427_0064.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "a1a80f9e5cf2fb5eb14b20308f3bb90bac39e4eed936fe5f277a1789d9751fc8"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session1_20261225_144428_0065.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "34b3aed9872358c1e25b5b80a33dfa46bcbc3e38c48fbecd3871a5c6f1918536"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session1_20261225_144429_0066.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "b3ddad9620304a532534079f337a5a3149f75a654b499bbc7f0e0caa9efa8ee0"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session1_20261225_144430_0067.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "4c98206a1c37118860bfc528e3697809885311f416a4c81fb98e5f58156abeb3"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session1_20261225_144432_0070.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "d5aef05f358762e065fc995108c8ef08ffdb0f04ef1815fbbc002036fcab9e24"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session1_20261225_144433_0071.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "2781ce49c28a808f210d982e32170e8b75a2ece2be1bdc87a4b331ba573dc1f6"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session1_20261225_144434_0072.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "161a9717fa972d9cbdc603ad68b28d576b0e22f2c506587e4cc8da6aed027de8"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session1_20261225_144435_0073.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "3b24c058f611d52ee7f53074c97aae247ea4213da3fdbf7682dee5030f77baac"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session1_20261225_144436_0074.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "b29aa153f3a5155cc0234b1d328729fb00c7c7553ca37eb0c90bbf3fd33e26fb"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session1_20261225_175847_0010.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "7e56c6afbb0461c6e66627f1f496363570c0d10c9b627e68a8a6231443f350c0"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session1_20261225_175851_0011.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "1cc4c1575c39fe8a6f96374493140e8ce82a799d34d103c6ea96d807f3bcfdb7"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session1_20261225_200559_0011.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "fb7ebe3137022c041abaaa11a11cad1ca354094562ebd1ed81cda226287d1009"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session1_20261225_200602_0012.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "053f06de9cc0ae30eb96bcfd50d7057a4f042122e9ed984fff79466c8090fb60"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session1_20261225_200604_0013.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "51e40f5285810f4593cab6dee4ba61525aff924fe877249d602aacf27556925a"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session1_20261225_200608_0014.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "e4b2c325776f0c427e172db25075b39d849fc9036a90e87fe7c55444dfb9497a"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session2_20261225_145826_0050.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "8663b65894ddc0b5b879fd57025f4b27008795b6fdde5cde393a46af6c5707ed"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session2_20261225_145827_0051.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "af41ceceb8c0da3f1f87a67c1e9cc8d43dbdb9388c9b7d58877c6fadeb2ddbc3"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session2_20261225_145827_0052.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "5a95b2c4f9fb3e8a06d369fdc94ddafb88917d59e6c9e94f1cdceb1d4eb256be"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session2_20261225_145828_0053.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "88188af57be507b291baba5c809c784ccd51c86364f5dc5937c78b422a6ab89b"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session2_20261225_145828_0054.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "c64b49320701f41f0a1bb27bf38825689cc34bb03fafe65feec3543a84829372"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session2_20261225_145830_0057.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "a32f48226d45c2ca60343dd6eb84d3377580fb9f7e6cee96bd907b02dcf54d07"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session2_20261225_145831_0059.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "c23b16aabb60659724a9bf8cb8bb6ab8a856d2510dd6e0bacd16cd582913026f"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session2_20261225_145831_0060.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "d440f20a844fbec06aaa47eef1f6a0bc8e63e08c3e3dcdac8a71e1f94f27754b"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session2_20261225_145832_0061.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "a5d6c6aff4a2998879dce5f6b5f912ee2d747a053b9404b0c11cfc6f07cee485"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session2_20261225_145832_0062.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "880c8e266a0294ba7e8e99ee819add8e77f33d8c05e87f241fe3f969216364c8"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session2_20261225_145834_0063.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "5336520a651b35b11aca2d093a1024215b0a41862486797c460e607a35bedcd3"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session2_20261225_145834_0064.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "7f5ee05e20185bb06a4abd4762950dc670776859c12725d567b55de641703d93"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session2_20261225_145835_0065.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "adc216c1cb585931826bd347a50d3aefb61fecaec97bb3a71c7917bbd8982e81"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session2_20261225_145836_0066.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "ddc3f5c99ab4ee37e4dfd2186de5b8200b09752b67a827181e97ed913e866886"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session2_20261225_145837_0068.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "d8ce0af79cb323546cedce0040b5c52358cf5aa17e36f92e69a99d78b1671e3a"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session2_20261225_145837_0069.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "045b5016ee6731f0e71c007a5f8aa6874f9e9cfb6073ff1ce75c7618fbee02bb"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session2_20261225_145839_0071.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "604795fcf8477de4e851413eb6cf42fdb6d608ad80bb3d2ff7305581b460dd9c"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session2_20261225_145839_0072.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "14c9276433dd3f2a1cee0bfe8ab7bcac31279d9d0328109bb46d3b60cd27283e"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session2_20261225_145840_0073.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "0b82676fcad56491cc0ec9d1c0a18c11e697ba63a5c2e7f0b74b9e9f6c6ba5b1"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session2_20261225_180017_0007.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "54964fdc80ef7fa59ea8e477f183a2b71eee0b2c9759ee5b915f15e328649858"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session2_20261225_180021_0008.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "7c6e6bc12fd274667182e6d687067e679f86257e6c34a3202ace229211aa7f95"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session2_20261225_180023_0009.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "e31472a095ff63517d44549b4c6dd9d83cd8baa54bfd484a06dfb47439a677ea"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session2_20261225_180025_0010.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "ddddaed04463bd5d270466348aef69feef2199486bc86e24a88c7d6cf7250055"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session2_20261225_180027_0011.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "aab1260a74ba70d310c4820fb5c12d2682819527bd2a760a9f48db14065245b3"
+    },
+    {
+      "path": "participant_03/two_fingers/participant_03_two_fingers_session2_20261225_180030_0012.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "two_fingers",
+      "origin": "real",
+      "sha256": "f5eb576893b891106d49bf973c39b92b778170aa098b612d96d0c4a54499ee06"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session1_20261225_144443_0075.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "fb865481808445086952ff1da56b21dcdd7e2dd4acb02b74f4ad3ba46499b473"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session1_20261225_144444_0076.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "339b62973762f3b4f6591ce446633d7ad5702c54946c383ce2e74200c119fba6"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session1_20261225_144446_0077.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "244b0326c63294cf68fc72ebec2f4ec8ebdc5549f255b84f5cace1021694f093"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session1_20261225_144446_0078.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "3357c017348fd95655fa1abcd1e93f99ed46f3915585f1299dfa5e28b27b6868"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session1_20261225_144447_0079.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "4c3abf13a78bed6e2073272db158fc7632f342d534c8a45ccee6089bd795f4af"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session1_20261225_144448_0080.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "12b7fdd7b2f904667f608a97091d3643bb6d5856a7deb09a3b09d685fc33e2c0"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session1_20261225_144448_0081.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "be10d45ec5ff124002afce4d08dc398a961b57f6ebfbadea6e4d514ecd9fd1c3"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session1_20261225_144459_0082.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "171ccd4dfbe7ab495031536b5ecaa1b374e18999911d90340b7cc54162a4a525"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session1_20261225_144459_0083.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "31507c036f40c27ad7b7214a68d47cc5d48a0ba0ce6dee96d9157a6a70b51d11"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session1_20261225_144500_0084.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "e7f454a10dd52303285df54935488e2453ce5e5dc36912f0d980a3a72b5c89fd"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session1_20261225_144501_0085.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "0c887be9eb391983b9ce24bc23031af28cf58accc1231aef7c12b75284c719b8"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session1_20261225_144502_0086.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "bfd7bc648999dc601114506f7590eee43dba13364c63474e81ff4a681b21c7a8"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session1_20261225_144503_0087.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "8fe4645a935608e983ed81083175bb12047b379c013a4b9309299615559e3fe3"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session1_20261225_144505_0088.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "ec104f010595543571a1789c45d628ee7ca23acfa642023ca0df736241a94589"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session1_20261225_144506_0089.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "52279e63cd5b15d6367ac42f4ba5364829779cc1e9aa8b8b8739c12b41eb9106"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session1_20261225_144507_0090.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "2b68302531f42ec826a68b618081a693854799d33fd3a0b198bbbb885b80a7af"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session1_20261225_144507_0091.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "bf6e9a9199beefe1f67adbda14a523f93403e70efc850a5db85fddfa75fc2b54"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session1_20261225_144508_0092.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "560744c634f7854e0fd716b6d103d2cd95c7661b45007b1dd7324832762ad2ae"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session1_20261225_144509_0093.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "8b3ab4f24d5fd7ebaa4e62540f71e64af61ffdd9f2fa9e18d64e4a7441d6e6a5"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session1_20261225_144510_0094.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "9adf36a33dc6d384981795cfe421377bed132896df2ae2442d5b6b101b5a3413"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session1_20261225_144510_0095.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "4a131e69b16e5a41616171f7ca5c2956d2772b16b584704e37777ffa70f606bb"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session1_20261225_144511_0096.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "3d47bb33243fa35ea67cebbf67f0d7dcc8c4eddc6f8c1d0ba32b4de7d95b4181"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session1_20261225_144513_0097.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "9b65a3f4c6c1016fb1ad6d26081e365f8e3e4cc4b6589b37c3e9218c72fee80e"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session1_20261225_144513_0098.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "6c123b2c695bd8b03a354b137633c5e08eaf6bc1889579925fd01d95e8ea25b4"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session1_20261225_175856_0012.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "1e92b14b3f659b921f3b634f81c0ebb7da6ffd29654d014b3ad65e0f69d315e1"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session2_20261225_145849_0076.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "da859047b8a2f9ba7d0b074f60531a39e43efa854064517d6095f5398c808670"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session2_20261225_145850_0077.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "66e3d863a1be1867d871c395c9b533380f523a7d10638b181e444113eaf95bad"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session2_20261225_145851_0078.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "272a3d2e9b1639924ea6b900f7535384ac936b31e9605274df07cf88908493ee"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session2_20261225_145851_0079.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "c4ee2a2fb58fbcbf503fa73ee294cce64a93a7226723a3de77ea554db04882d8"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session2_20261225_145853_0081.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "a6ee4bcd2cc5f280e4c1e04825ca47ea079218b8ca5045526dd19b696a342284"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session2_20261225_145854_0083.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "1211c553aa7c2fce50cecafb508fc7dfd644f6241b8a5ba81ccf96e7e1fec4f6"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session2_20261225_145856_0085.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "5427a2f55159978e75c130c44d9e469e2ed0c05bed5b1e48237cc60688d16e82"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session2_20261225_145856_0086.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "060484bed6798535e6afd1ec9a9da5c20d7da64ca44e48bf280bc992cccb73b8"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session2_20261225_145857_0087.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "9073681105eb79c42811228de2db90838a6a594adf2dba74f2688818fea29b64"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session2_20261225_145902_0089.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "cde3095d77908dc65340b33e6cccc2ba76cf128563230203fc08c8cbfa17ab4a"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session2_20261225_145907_0090.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "6cdc24e76b52ff94568bf808b5e26918a145d12c064c0e3f2a74b8313aaac84e"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session2_20261225_145908_0091.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "c5a42dc1b07764964dbb0608d6a24a689daf9267a49f950494dd6345a8f1cbde"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session2_20261225_145908_0092.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "cc9840cf556ba011af8b0b93d951c1cf272306367c9d32e0baad2aff4960e98d"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session2_20261225_145909_0093.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "601138e97e8b59ef40a25ca7432b8815fa3935189747c08217d9dcc5d98aaaba"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session2_20261225_145909_0094.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "ff014d9f9f2d7bdc7d059d95f5efa3af48a41536ff972ecde66a9ac6670fd683"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session2_20261225_145910_0095.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "dc12deee91b1552c8282f3f7cecf0655b31a1101a656bcc53caa96b4761a1705"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session2_20261225_145911_0096.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "7b360b16701cad93c975c90260c7db2caee1e8c9345011be9e1f4b0bb942a152"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session2_20261225_145911_0097.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "767d3e1eb5431749b39f5dd1f33d15b6be7c4d21a6d49ae0ceb59049653d99f3"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session2_20261225_145912_0098.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "116278ab3c136846fc4469a2a14e3155c25237a6511abc53f4c74af6ab2c4382"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session2_20261225_145912_0099.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "c3b9e7104748a1cc7d7ec2c8e75f65c02cc164ae8828d76d0e5c0df0f018012e"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session2_20261225_150451_0000.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "7b14c304b06648e00248a8c34f3c66c8a349f2d584b0ed27acff0e8a90136b00"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session2_20261225_180033_0013.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "12d53014900773d91ad64667de014efdf806130d595523cf69d8b3e9f6814740"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session2_20261225_180036_0014.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "34b1f46d7a025890466a4b02e93ebf21cdff05521f8075ad504da0ea12a382fb"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session2_20261225_180040_0015.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "64b81c1c794ed33e7273888a8cd1df6ae27badc190e2afe79fd4e1a0f947775a"
+    },
+    {
+      "path": "participant_03/open_hand/participant_03_open_hand_session2_20261225_180042_0016.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "open_hand",
+      "origin": "real",
+      "sha256": "699cd68b872ae4658396d6459c55d2809ba1ff8ed872ad1bc933e1a8b2977899"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session1_20261225_144533_0100.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "30f202fee511593297d63694153a18ea770e79a94df246690d9ed82137682460"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session1_20261225_144534_0101.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "ea6f71a9144805046486375dd0b047eff7e61c734fc2d3ca088a083daba5e564"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session1_20261225_144535_0102.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "08b94809a78f486b3d7452fa03f3f8064f4a07775a6f2978351e7276f08da2c0"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session1_20261225_144536_0103.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "edbc30fcea850926c5f176cbd8ff78a37ed6742653db27a3fbf25e31ea5d2816"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session1_20261225_144537_0104.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "02281f31fe1f16e105b3c87bf9553c07265c587657a2a22128978b7cc6af754d"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session1_20261225_144537_0105.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "8506319659c710406a5d6cb60a75eac0f302d54ec45830705d22d5dd61961dac"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session1_20261225_144538_0106.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "2a53f60ddb453058354251cf291a7b0a7c3b9027d88432a9ec6488174078892b"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session1_20261225_144548_0107.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "85ef92977297807b786f710f965b5bdfa0af48237ec85142e1475230d2308a7a"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session1_20261225_144548_0108.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "afcc14ef35db50a4dd49e5e9fbd7ae0fe5bdcc92e7b18930a8d7c4c937f6be72"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session1_20261225_144549_0109.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "b8d7056eb28cf068a0d07b137705df397197735e7a4046953ccb3a74d0afe340"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session1_20261225_144550_0110.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "fa726df8201b0c37283c9706e4edd7928e52d6419f26e6b741dbcbfdc3a83f2f"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session1_20261225_144551_0111.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "1aaf94c1915df0f750ce028baf0f811cb893b7f8cb9360064431e4c245df3304"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session1_20261225_144552_0112.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "8cdad81b92655d9011f7c5460a73ec1da4ff9078599d0d72a39910d3fc00086d"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session1_20261225_144600_0117.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "60da7f8727660d49b442eefe71eca5e48f4a5aebd1ee95a2049baaf0974b6dd4"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session1_20261225_144600_0118.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "ec8204f84f0fffc2fc6744b6f4c9d9f4c67dea66d267d3d8bd7ffe94daf94972"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session1_20261225_144601_0119.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "1024aaef141d6e88cfff9dca185ce72b3039ce843afec3f223be50bfa7c78b3b"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session1_20261225_144602_0120.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "3c3052de9e3eec71d6b5d84468372f4b03525bdba8f2bd2b930869ec96e902ec"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session1_20261225_144602_0121.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "ce3954846112169b83cd589fcf7d9fe6ddd35a1a5636932cd4b17b5fe247547d"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session1_20261225_144603_0122.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "613af9650960b0c28729a7aca77cb2aad6988089cee0a26f17c63b8b838b2dd3"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session1_20261225_144604_0123.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "039d142388876fd989ae011b34fd6f74c3ece6fd854f3b9363e36d177de9cddc"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session1_20261225_144604_0124.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "ed9a4aa06ce6e1a343d79a3c827829d20ea46af3542c8b1198583c1398062ebe"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session1_20261225_175900_0013.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "9cd59a83d0a6f185d0fe4ef83e0c2d00c6f77513926b7ac6abb22809a194e5ce"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session1_20261225_175901_0014.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "337cd977ad772b72b4394741efd248340210070e22b8f4036ec9b735404aa193"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session1_20261225_175905_0015.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "668d0634d9fcd549d91f5bee53a6e5b25e9411995dc06b2f841d342f4d6c7054"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session1_20261225_175908_0016.png",
+      "participant": "participant_03",
+      "session": "session1",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "686b0ed44bf9137ed3f586d8ce4406f0fa8ce3efd26c127aa4ad3c9630cff3eb"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session2_20261225_145936_0100.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "604848f615e1da30e98863f3c3f2795726acc095d107e76f48383b4a4bfb075f"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session2_20261225_145936_0101.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "6fbd25dd86b5663197e78dd849f164fd4311930f0a06194cf8cc52d80ec80f0b"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session2_20261225_145937_0103.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "00351a178e1420f7861189e56869f5fc27f5d1928a7961ab9ce0ba67847b0461"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session2_20261225_145938_0105.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "13f68986a4b808b1f131ebad449681ef7bccf9c2eb17d46dd140b77039a8696c"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session2_20261225_145938_0106.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "4d59f89d78ff27c92a7c79be763588fb8003d82a9a784f4809e490223182a930"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session2_20261225_145946_0109.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "f74d97be2a22ac6a4a1e24aa9339a900b16a028315aef45ef2b80e43e63ea929"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session2_20261225_145947_0110.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "1fe1677e72ec5df7bbcbe939f8c226948ae0e4afd804bc3761b10032d2c440c3"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session2_20261225_145948_0111.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "13c45966d0a56277489f7ed484ea0c7e8ea074d1f4d289a6549ed4f34c125f04"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session2_20261225_145951_0112.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "60eaf4a6ba5f3b20443b70f244abf70371f267e388ddaca74a7247040664765b"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session2_20261225_145952_0113.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "cea2e0c3e7ebb02e3d15e7a4800416e985aa8a79477e16478fab7f23f85cf255"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session2_20261225_145953_0114.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "6592bff3370e12e0e2d631a2029fceed78852a9db1a0061410ff0e91d4ee2a6c"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session2_20261225_145954_0115.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "b081b27b4e847b8dab836ee9fd067be487eb194989f789226b6906a42e9e1d52"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session2_20261225_145955_0116.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "c041a058df8bc800de81cfc23419fbfb9b29cf01745fc3137d910b66037bdddc"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session2_20261225_145956_0117.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "cc291bf1b57e6d4b558678ea6032cdb2f2e01b3fd12ac6779173bec380f0ea8d"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session2_20261225_145959_0118.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "ab231e8a70c58ec4c097706e2e84ab53c42ffe2ee61ff7cf0818ecc62480c7f3"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session2_20261225_150000_0119.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "1bfa4501786a3241789caf516985c3d601647006c78e99472de8ccdb3b4dc662"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session2_20261225_150001_0120.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "aa42ee6d190f6eae1adc74ee0168120b570fc81ad2afd495e244a36e2ff79356"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session2_20261225_150002_0121.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "c77ddd428ba5412b31715b66cd32fb18b5a3819f602fe22ca7e9d1a8aa29909b"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session2_20261225_150002_0122.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "8e7dabb6cdb2c6a84603897eb29993267e988ce0fbde9b450f5fa2ec6fe6c3a2"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session2_20261225_150003_0123.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "285609745fe556cbb3d49989fb7ad5040d37fe7f6d3300c6c79b9101fa52c803"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session2_20261225_150003_0124.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "5b70df34c6bbd214efe79f35b700a684840792360a163a5d7999bba04788cc36"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session2_20261225_180045_0017.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "ee6bf39b4cd04143bce9d4b0ba6d9464ffb36a65541c58dc7a4fcfa90c042575"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session2_20261225_180052_0018.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "81f781db4b4fca976f0f9b9971d97588569abcf505d2021c7d858b6d74bdad8c"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session2_20261225_180054_0019.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "52d32da2fa6e3c2458f1496edfed4da2cb6af8de78e75ca90c99561b4c521db2"
+    },
+    {
+      "path": "participant_03/thumbs_up/participant_03_thumbs_up_session2_20261225_180056_0020.png",
+      "participant": "participant_03",
+      "session": "session2",
+      "gesture": "thumbs_up",
+      "origin": "real",
+      "sha256": "de14a698e2a754a13af194c7892e01586b574564a5afa7ffa4ad25fe206631d4"
+    }
+  ],
+  "models_sha256": {
+    "M1": "501c32a4da158e8be1a0fd6fe3b1373b4b9b0ff0b7d7d3abac637370cc38bf60",
+    "M2": "4ecce8b1cde26f7da3747aed72d1f81aad4f929900d5942cd4dc834613c2c91b",
+    "M3": "95098202e93bd7a5d12142a10c393123f6fb39081c51be9442754ba04aa25377",
+    "M4": "7278e143cbb4e47c915f19fc19552c684e2a9eb2f271d1f58d11de9f038126fe"
+  },
+  "dataset_sha256": "e083130cd002ba4910be3bda2e00cfb0eafc348ca7854e426065ccc7247883f4",
+  "manifest_sha256": "813d04b5a2d05760d4e9f6133a6759dbaf3d89a0bb30a6a834742dc55c7372f3",
+  "source_sha256": {
+    "config.py": "73611e07db17b3b9532b27e8ae468a472a8ffbd8e0191204ac776a4348f4781a",
+    "preprocessing.py": "74b001b6d0be8953e1c287b28a0a7f9197d4819f0eea1f6768606f81b42bbc3d",
+    "features.py": "be610b43965109b7e90cbbb452c97e848a5479e8473067db452ae7f26928c317",
+    "train.py": "b8051743c092baed3c4be493f1c48aa7e5c8a4276faad9c2fc10a3729ae863b1",
+    "evaluate.py": "ddf1cb4e175f9e078df08f33ec84e2767f5144faab5f215c2e8607e92b44fda8",
+    "collect_data.py": "e52d11e2f1513c402f47d0d81200da29e32562cd3a32b01f13c17414ef45c152",
+    "dataset_provenance.py": "2c51c472852dde9f6b49b64ae0a19172106457f5e943d8638f0b2313f9e023fb",
+    "app.py": "d7169b6a92ea575065649a197c99e10c277138b8d761bf7309d0ca2fa6698872"
+  },
+  "class_order": [
+    "fist",
+    "one_finger",
+    "two_fingers",
+    "open_hand",
+    "thumbs_up"
+  ],
+  "preprocessing_params": {
+    "frame_width": 640,
+    "frame_height": 480,
+    "roi_size": 300,
+    "mirror_frame": true,
+    "gaussian_kernel": 5,
+    "threshold": 30,
+    "morph_kernel": 5,
+    "min_contour_area": 2500.0,
+    "silhouette_size": 64
+  },
+  "feature_params": {
+    "hog": {
+      "orientations": 9,
+      "pixels_per_cell": [
+        8,
+        8
+      ],
+      "cells_per_block": [
+        2,
+        2
+      ],
+      "block_norm": "L2-Hys"
+    },
+    "pixels": {
+      "shape": [
+        64,
+        64
+      ],
+      "divide_by": 255.0,
+      "dtype": "float32"
+    }
+  },
+  "fit_calls": 0,
+  "tuning_performed": false,
+  "model_selection_performed": false,
+  "predict_calls": 1000,
+  "timing_protocol": "Une passe de 250 appels unitaires par modèle ; perf_counter_ns autour de extract_features + predict ; pools natifs limités à 1 thread ; aucun échauffement exclu ; aucune répétition adaptative.",
+  "threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+      "version": "0.3.34.237.2",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "vcomp",
+      "filepath": "vcomp140.dll",
+      "version": null
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+      "version": "0.3.31.dev",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    }
+  ],
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+  "library_versions": {
+    "python": "3.14.0",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "scikit-learn": "1.10.0",
+    "scikit-image": "0.26.0",
+    "joblib": "1.6.0"
+  },
+  "results": [
+    {
+      "modele": "M1",
+      "representation": "pixels",
+      "classificateur": "KNeighborsClassifier",
+      "n_test": 250,
+      "accuracy": 0.604,
+      "precision_macro": 0.6345388751033912,
+      "recall_macro": 0.604,
+      "f1_macro": 0.5785879406581769,
+      "temps_moyen_ms": 19.356316800000002,
+      "temps_median_ms": 17.92045,
+      "temps_p95_ms": 26.83941,
+      "n_correct": 151,
+      "n_errors": 99,
+      "confusion_matrix": [
+        [
+          49,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          26,
+          9,
+          0,
+          13
+        ],
+        [
+          0,
+          9,
+          23,
+          2,
+          16
+        ],
+        [
+          8,
+          0,
+          12,
+          11,
+          19
+        ],
+        [
+          3,
+          1,
+          1,
+          3,
+          42
+        ]
+      ],
+      "classes": [
+        {
+          "class": "fist",
+          "precision": 0.7903225806451613,
+          "recall": 0.98,
+          "f1": 0.875,
+          "support": 50,
+          "correct": 49,
+          "errors": 1
+        },
+        {
+          "class": "one_finger",
+          "precision": 0.7222222222222222,
+          "recall": 0.52,
+          "f1": 0.6046511627906976,
+          "support": 50,
+          "correct": 26,
+          "errors": 24
+        },
+        {
+          "class": "two_fingers",
+          "precision": 0.5111111111111111,
+          "recall": 0.46,
+          "f1": 0.4842105263157895,
+          "support": 50,
+          "correct": 23,
+          "errors": 27
+        },
+        {
+          "class": "open_hand",
+          "precision": 0.6875,
+          "recall": 0.22,
+          "f1": 0.3333333333333333,
+          "support": 50,
+          "correct": 11,
+          "errors": 39
+        },
+        {
+          "class": "thumbs_up",
+          "precision": 0.46153846153846156,
+          "recall": 0.84,
+          "f1": 0.5957446808510638,
+          "support": 50,
+          "correct": 42,
+          "errors": 8
+        }
+      ],
+      "confusions": [
+        {
+          "actual": "open_hand",
+          "predicted": "thumbs_up",
+          "count": 19
+        },
+        {
+          "actual": "two_fingers",
+          "predicted": "thumbs_up",
+          "count": 16
+        },
+        {
+          "actual": "one_finger",
+          "predicted": "thumbs_up",
+          "count": 13
+        },
+        {
+          "actual": "open_hand",
+          "predicted": "two_fingers",
+          "count": 12
+        },
+        {
+          "actual": "one_finger",
+          "predicted": "two_fingers",
+          "count": 9
+        },
+        {
+          "actual": "two_fingers",
+          "predicted": "one_finger",
+          "count": 9
+        },
+        {
+          "actual": "open_hand",
+          "predicted": "fist",
+          "count": 8
+        },
+        {
+          "actual": "thumbs_up",
+          "predicted": "fist",
+          "count": 3
+        },
+        {
+          "actual": "thumbs_up",
+          "predicted": "open_hand",
+          "count": 3
+        },
+        {
+          "actual": "one_finger",
+          "predicted": "fist",
+          "count": 2
+        },
+        {
+          "actual": "two_fingers",
+          "predicted": "open_hand",
+          "count": 2
+        },
+        {
+          "actual": "fist",
+          "predicted": "thumbs_up",
+          "count": 1
+        },
+        {
+          "actual": "thumbs_up",
+          "predicted": "one_finger",
+          "count": 1
+        },
+        {
+          "actual": "thumbs_up",
+          "predicted": "two_fingers",
+          "count": 1
+        }
+      ],
+      "predictions": [
+        "fist",
+        "fist",
+        "fist",
+        "thumbs_up",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "two_fingers",
+        "one_finger",
+        "thumbs_up",
+        "thumbs_up",
+        "fist",
+        "one_finger",
+        "one_finger",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "one_finger",
+        "one_finger",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "one_finger",
+        "one_finger",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "one_finger",
+        "two_fingers",
+        "one_finger",
+        "two_fingers",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "fist",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "two_fingers",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "two_fingers",
+        "one_finger",
+        "two_fingers",
+        "two_fingers",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "one_finger",
+        "one_finger",
+        "two_fingers",
+        "two_fingers",
+        "one_finger",
+        "two_fingers",
+        "one_finger",
+        "one_finger",
+        "two_fingers",
+        "open_hand",
+        "two_fingers",
+        "two_fingers",
+        "open_hand",
+        "one_finger",
+        "one_finger",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "one_finger",
+        "two_fingers",
+        "one_finger",
+        "two_fingers",
+        "thumbs_up",
+        "fist",
+        "fist",
+        "fist",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "fist",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "fist",
+        "thumbs_up",
+        "fist",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "fist",
+        "thumbs_up",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "two_fingers",
+        "open_hand",
+        "fist",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "thumbs_up",
+        "thumbs_up",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "two_fingers",
+        "thumbs_up",
+        "thumbs_up",
+        "open_hand",
+        "open_hand",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "fist",
+        "fist",
+        "fist",
+        "thumbs_up",
+        "thumbs_up",
+        "one_finger",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "open_hand",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up"
+      ]
+    },
+    {
+      "modele": "M2",
+      "representation": "pixels",
+      "classificateur": "SVC",
+      "n_test": 250,
+      "accuracy": 0.632,
+      "precision_macro": 0.724031746031746,
+      "recall_macro": 0.632,
+      "f1_macro": 0.6097069784435514,
+      "temps_moyen_ms": 2.1598916,
+      "temps_median_ms": 1.98465,
+      "temps_p95_ms": 2.9252599999999997,
+      "n_correct": 158,
+      "n_errors": 92,
+      "confusion_matrix": [
+        [
+          50,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          19,
+          10,
+          0,
+          20
+        ],
+        [
+          0,
+          1,
+          31,
+          3,
+          15
+        ],
+        [
+          15,
+          0,
+          0,
+          14,
+          21
+        ],
+        [
+          4,
+          0,
+          1,
+          1,
+          44
+        ]
+      ],
+      "classes": [
+        {
+          "class": "fist",
+          "precision": 0.7142857142857143,
+          "recall": 1.0,
+          "f1": 0.8333333333333334,
+          "support": 50,
+          "correct": 50,
+          "errors": 0
+        },
+        {
+          "class": "one_finger",
+          "precision": 0.95,
+          "recall": 0.38,
+          "f1": 0.5428571428571428,
+          "support": 50,
+          "correct": 19,
+          "errors": 31
+        },
+        {
+          "class": "two_fingers",
+          "precision": 0.7380952380952381,
+          "recall": 0.62,
+          "f1": 0.6739130434782609,
+          "support": 50,
+          "correct": 31,
+          "errors": 19
+        },
+        {
+          "class": "open_hand",
+          "precision": 0.7777777777777778,
+          "recall": 0.28,
+          "f1": 0.4117647058823529,
+          "support": 50,
+          "correct": 14,
+          "errors": 36
+        },
+        {
+          "class": "thumbs_up",
+          "precision": 0.44,
+          "recall": 0.88,
+          "f1": 0.5866666666666667,
+          "support": 50,
+          "correct": 44,
+          "errors": 6
+        }
+      ],
+      "confusions": [
+        {
+          "actual": "open_hand",
+          "predicted": "thumbs_up",
+          "count": 21
+        },
+        {
+          "actual": "one_finger",
+          "predicted": "thumbs_up",
+          "count": 20
+        },
+        {
+          "actual": "open_hand",
+          "predicted": "fist",
+          "count": 15
+        },
+        {
+          "actual": "two_fingers",
+          "predicted": "thumbs_up",
+          "count": 15
+        },
+        {
+          "actual": "one_finger",
+          "predicted": "two_fingers",
+          "count": 10
+        },
+        {
+          "actual": "thumbs_up",
+          "predicted": "fist",
+          "count": 4
+        },
+        {
+          "actual": "two_fingers",
+          "predicted": "open_hand",
+          "count": 3
+        },
+        {
+          "actual": "one_finger",
+          "predicted": "fist",
+          "count": 1
+        },
+        {
+          "actual": "thumbs_up",
+          "predicted": "open_hand",
+          "count": 1
+        },
+        {
+          "actual": "thumbs_up",
+          "predicted": "two_fingers",
+          "count": 1
+        },
+        {
+          "actual": "two_fingers",
+          "predicted": "one_finger",
+          "count": 1
+        }
+      ],
+      "predictions": [
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "two_fingers",
+        "one_finger",
+        "thumbs_up",
+        "thumbs_up",
+        "fist",
+        "one_finger",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "two_fingers",
+        "two_fingers",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "one_finger",
+        "two_fingers",
+        "one_finger",
+        "two_fingers",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "two_fingers",
+        "one_finger",
+        "one_finger",
+        "thumbs_up",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "two_fingers",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "two_fingers",
+        "open_hand",
+        "two_fingers",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "open_hand",
+        "two_fingers",
+        "two_fingers",
+        "open_hand",
+        "one_finger",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "fist",
+        "fist",
+        "fist",
+        "thumbs_up",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "fist",
+        "fist",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "fist",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "fist",
+        "fist",
+        "fist",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "fist",
+        "fist",
+        "open_hand",
+        "open_hand",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "two_fingers",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "fist",
+        "fist",
+        "fist",
+        "thumbs_up",
+        "thumbs_up",
+        "fist",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "open_hand",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up"
+      ]
+    },
+    {
+      "modele": "M3",
+      "representation": "hog",
+      "classificateur": "KNeighborsClassifier",
+      "n_test": 250,
+      "accuracy": 0.672,
+      "precision_macro": 0.6670404271548436,
+      "recall_macro": 0.672,
+      "f1_macro": 0.6656816038746732,
+      "temps_moyen_ms": 9.5806336,
+      "temps_median_ms": 8.6971,
+      "temps_p95_ms": 13.887999999999998,
+      "n_correct": 168,
+      "n_errors": 82,
+      "confusion_matrix": [
+        [
+          44,
+          0,
+          0,
+          0,
+          6
+        ],
+        [
+          5,
+          24,
+          9,
+          7,
+          5
+        ],
+        [
+          0,
+          13,
+          27,
+          4,
+          6
+        ],
+        [
+          2,
+          1,
+          9,
+          34,
+          4
+        ],
+        [
+          4,
+          0,
+          1,
+          6,
+          39
+        ]
+      ],
+      "classes": [
+        {
+          "class": "fist",
+          "precision": 0.8,
+          "recall": 0.88,
+          "f1": 0.8380952380952381,
+          "support": 50,
+          "correct": 44,
+          "errors": 6
+        },
+        {
+          "class": "one_finger",
+          "precision": 0.631578947368421,
+          "recall": 0.48,
+          "f1": 0.5454545454545454,
+          "support": 50,
+          "correct": 24,
+          "errors": 26
+        },
+        {
+          "class": "two_fingers",
+          "precision": 0.5869565217391305,
+          "recall": 0.54,
+          "f1": 0.5625,
+          "support": 50,
+          "correct": 27,
+          "errors": 23
+        },
+        {
+          "class": "open_hand",
+          "precision": 0.6666666666666666,
+          "recall": 0.68,
+          "f1": 0.6732673267326733,
+          "support": 50,
+          "correct": 34,
+          "errors": 16
+        },
+        {
+          "class": "thumbs_up",
+          "precision": 0.65,
+          "recall": 0.78,
+          "f1": 0.7090909090909091,
+          "support": 50,
+          "correct": 39,
+          "errors": 11
+        }
+      ],
+      "confusions": [
+        {
+          "actual": "two_fingers",
+          "predicted": "one_finger",
+          "count": 13
+        },
+        {
+          "actual": "one_finger",
+          "predicted": "two_fingers",
+          "count": 9
+        },
+        {
+          "actual": "open_hand",
+          "predicted": "two_fingers",
+          "count": 9
+        },
+        {
+          "actual": "one_finger",
+          "predicted": "open_hand",
+          "count": 7
+        },
+        {
+          "actual": "fist",
+          "predicted": "thumbs_up",
+          "count": 6
+        },
+        {
+          "actual": "thumbs_up",
+          "predicted": "open_hand",
+          "count": 6
+        },
+        {
+          "actual": "two_fingers",
+          "predicted": "thumbs_up",
+          "count": 6
+        },
+        {
+          "actual": "one_finger",
+          "predicted": "fist",
+          "count": 5
+        },
+        {
+          "actual": "one_finger",
+          "predicted": "thumbs_up",
+          "count": 5
+        },
+        {
+          "actual": "open_hand",
+          "predicted": "thumbs_up",
+          "count": 4
+        },
+        {
+          "actual": "thumbs_up",
+          "predicted": "fist",
+          "count": 4
+        },
+        {
+          "actual": "two_fingers",
+          "predicted": "open_hand",
+          "count": 4
+        },
+        {
+          "actual": "open_hand",
+          "predicted": "fist",
+          "count": 2
+        },
+        {
+          "actual": "open_hand",
+          "predicted": "one_finger",
+          "count": 1
+        },
+        {
+          "actual": "thumbs_up",
+          "predicted": "two_fingers",
+          "count": 1
+        }
+      ],
+      "predictions": [
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "thumbs_up",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "thumbs_up",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "fist",
+        "two_fingers",
+        "two_fingers",
+        "fist",
+        "open_hand",
+        "fist",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "fist",
+        "thumbs_up",
+        "open_hand",
+        "two_fingers",
+        "two_fingers",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "one_finger",
+        "fist",
+        "open_hand",
+        "open_hand",
+        "two_fingers",
+        "thumbs_up",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "two_fingers",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "thumbs_up",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "open_hand",
+        "thumbs_up",
+        "thumbs_up",
+        "open_hand",
+        "one_finger",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "open_hand",
+        "thumbs_up",
+        "one_finger",
+        "one_finger",
+        "thumbs_up",
+        "one_finger",
+        "one_finger",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "one_finger",
+        "two_fingers",
+        "one_finger",
+        "two_fingers",
+        "open_hand",
+        "two_fingers",
+        "two_fingers",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "thumbs_up",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "one_finger",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "fist",
+        "two_fingers",
+        "two_fingers",
+        "fist",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "two_fingers",
+        "two_fingers",
+        "open_hand",
+        "open_hand",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "fist",
+        "open_hand",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "two_fingers",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "fist",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "fist",
+        "fist",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "open_hand",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up"
+      ]
+    },
+    {
+      "modele": "M4",
+      "representation": "hog",
+      "classificateur": "SVC",
+      "n_test": 250,
+      "accuracy": 0.648,
+      "precision_macro": 0.7229984024414404,
+      "recall_macro": 0.6479999999999999,
+      "f1_macro": 0.6471981379691132,
+      "temps_moyen_ms": 3.0153440000000002,
+      "temps_median_ms": 2.54605,
+      "temps_p95_ms": 5.718529999999986,
+      "n_correct": 162,
+      "n_errors": 88,
+      "confusion_matrix": [
+        [
+          45,
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          12,
+          22,
+          2,
+          1,
+          13
+        ],
+        [
+          8,
+          3,
+          28,
+          3,
+          8
+        ],
+        [
+          3,
+          0,
+          3,
+          29,
+          15
+        ],
+        [
+          10,
+          0,
+          0,
+          2,
+          38
+        ]
+      ],
+      "classes": [
+        {
+          "class": "fist",
+          "precision": 0.5769230769230769,
+          "recall": 0.9,
+          "f1": 0.703125,
+          "support": 50,
+          "correct": 45,
+          "errors": 5
+        },
+        {
+          "class": "one_finger",
+          "precision": 0.88,
+          "recall": 0.44,
+          "f1": 0.5866666666666667,
+          "support": 50,
+          "correct": 22,
+          "errors": 28
+        },
+        {
+          "class": "two_fingers",
+          "precision": 0.8484848484848485,
+          "recall": 0.56,
+          "f1": 0.6746987951807228,
+          "support": 50,
+          "correct": 28,
+          "errors": 22
+        },
+        {
+          "class": "open_hand",
+          "precision": 0.8285714285714286,
+          "recall": 0.58,
+          "f1": 0.6823529411764706,
+          "support": 50,
+          "correct": 29,
+          "errors": 21
+        },
+        {
+          "class": "thumbs_up",
+          "precision": 0.4810126582278481,
+          "recall": 0.76,
+          "f1": 0.5891472868217055,
+          "support": 50,
+          "correct": 38,
+          "errors": 12
+        }
+      ],
+      "confusions": [
+        {
+          "actual": "open_hand",
+          "predicted": "thumbs_up",
+          "count": 15
+        },
+        {
+          "actual": "one_finger",
+          "predicted": "thumbs_up",
+          "count": 13
+        },
+        {
+          "actual": "one_finger",
+          "predicted": "fist",
+          "count": 12
+        },
+        {
+          "actual": "thumbs_up",
+          "predicted": "fist",
+          "count": 10
+        },
+        {
+          "actual": "two_fingers",
+          "predicted": "fist",
+          "count": 8
+        },
+        {
+          "actual": "two_fingers",
+          "predicted": "thumbs_up",
+          "count": 8
+        },
+        {
+          "actual": "fist",
+          "predicted": "thumbs_up",
+          "count": 5
+        },
+        {
+          "actual": "open_hand",
+          "predicted": "fist",
+          "count": 3
+        },
+        {
+          "actual": "open_hand",
+          "predicted": "two_fingers",
+          "count": 3
+        },
+        {
+          "actual": "two_fingers",
+          "predicted": "one_finger",
+          "count": 3
+        },
+        {
+          "actual": "two_fingers",
+          "predicted": "open_hand",
+          "count": 3
+        },
+        {
+          "actual": "one_finger",
+          "predicted": "two_fingers",
+          "count": 2
+        },
+        {
+          "actual": "thumbs_up",
+          "predicted": "open_hand",
+          "count": 2
+        },
+        {
+          "actual": "one_finger",
+          "predicted": "open_hand",
+          "count": 1
+        }
+      ],
+      "predictions": [
+        "fist",
+        "fist",
+        "thumbs_up",
+        "fist",
+        "fist",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "thumbs_up",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "fist",
+        "one_finger",
+        "one_finger",
+        "fist",
+        "fist",
+        "fist",
+        "one_finger",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "fist",
+        "fist",
+        "two_fingers",
+        "fist",
+        "open_hand",
+        "fist",
+        "fist",
+        "thumbs_up",
+        "fist",
+        "fist",
+        "fist",
+        "thumbs_up",
+        "thumbs_up",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "thumbs_up",
+        "one_finger",
+        "thumbs_up",
+        "thumbs_up",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "two_fingers",
+        "one_finger",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "fist",
+        "fist",
+        "thumbs_up",
+        "fist",
+        "fist",
+        "two_fingers",
+        "open_hand",
+        "two_fingers",
+        "open_hand",
+        "thumbs_up",
+        "fist",
+        "fist",
+        "fist",
+        "thumbs_up",
+        "fist",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "open_hand",
+        "two_fingers",
+        "two_fingers",
+        "one_finger",
+        "one_finger",
+        "one_finger",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "two_fingers",
+        "thumbs_up",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "fist",
+        "fist",
+        "fist",
+        "open_hand",
+        "thumbs_up",
+        "open_hand",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "open_hand",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "two_fingers",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "two_fingers",
+        "open_hand",
+        "two_fingers",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "open_hand",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "open_hand",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "fist",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "fist",
+        "fist",
+        "fist",
+        "fist",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "fist",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "fist",
+        "fist",
+        "fist",
+        "thumbs_up",
+        "thumbs_up",
+        "fist",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up",
+        "open_hand",
+        "thumbs_up",
+        "thumbs_up",
+        "thumbs_up"
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "model": "M1",
+      "category": "FutureWarning",
+      "stage": "per_class_metrics",
+      "message": "The default value of average will change from None to binary in scikit-learn 1.12.",
+      "impact": "Aucun impact sur les résultats actuels : le calcul par classe retourne cinq valeurs et les macros sont explicitement définies. Avertissement de compatibilité future."
+    },
+    {
+      "model": "M2",
+      "category": "FutureWarning",
+      "stage": "per_class_metrics",
+      "message": "The default value of average will change from None to binary in scikit-learn 1.12.",
+      "impact": "Aucun impact sur les résultats actuels : le calcul par classe retourne cinq valeurs et les macros sont explicitement définies. Avertissement de compatibilité future."
+    },
+    {
+      "model": "M3",
+      "category": "FutureWarning",
+      "stage": "per_class_metrics",
+      "message": "The default value of average will change from None to binary in scikit-learn 1.12.",
+      "impact": "Aucun impact sur les résultats actuels : le calcul par classe retourne cinq valeurs et les macros sont explicitement définies. Avertissement de compatibilité future."
+    },
+    {
+      "model": "M4",
+      "category": "FutureWarning",
+      "stage": "per_class_metrics",
+      "message": "The default value of average will change from None to binary in scikit-learn 1.12.",
+      "impact": "Aucun impact sur les résultats actuels : le calcul par classe retourne cinq valeurs et les macros sont explicitement définies. Avertissement de compatibilité future."
+    }
+  ],
+  "protected_files_unchanged": true,
+  "errors": []
+}

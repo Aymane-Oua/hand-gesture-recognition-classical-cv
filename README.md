@@ -1,152 +1,215 @@
-# Reconnaissance de gestes de la main en temps réel
+# Hand Gesture Recognition — vision classique
 
-Mini-projet Python modulaire de vision par ordinateur classique et de Machine
-Learning (OpenCV, NumPy, Matplotlib, scikit-image, scikit-learn, joblib).
-**Aucun détecteur préentraîné ni réseau de neurones (MediaPipe, YOLO, etc.)
-n'est utilisé.**
+Projet universitaire de reconnaissance de gestes de la main en temps réel avec Python, OpenCV, HOG, KNN et SVM. Le projet compare quatre configurations sur une séparation par participant, puis associe les gestes reconnus aux commandes d’un diaporama.
 
-## Gestes reconnus et commandes (diaporama)
+**État officiel :** 921 images réelles ; entraînement sur 671 images P01 + P02 ; évaluation finale sur 250 images P03. Les résultats sont archivés et ne servent pas au tuning. Aucun réseau de neurones, MediaPipe, YOLO ou détecteur préentraîné n’est utilisé.
+
+## Objectifs et gestes
+
+- Segmenter une main par différence avec un arrière-plan calibré.
+- Comparer pixels bruts et HOG avec KNN et SVM.
+- Mesurer la généralisation à un participant tenu à l’écart de l’apprentissage.
+- Déclencher des commandes stabilisées dans une application OpenCV.
 
 | Label | Geste | Commande |
 |---|---|---|
 | `fist` | Poing fermé | Pause |
 | `one_finger` | Index levé | Sélectionner |
 | `two_fingers` | Index et majeur levés | Suivant |
-| `open_hand` | Main ouverte, doigts écartés | Lecture |
+| `open_hand` | Main ouverte | Lecture |
 | `thumbs_up` | Pouce levé | Valider |
-| *(absence de main)* | Aucun contour `>= MIN_CONTOUR_AREA` | Aucune commande, historique réinitialisé |
 
-## Chaîne de traitement
+L’absence de main est gérée par le seuil d’aire de segmentation : aucune commande n’est produite et l’historique est réinitialisé. Ce cas n’est pas une sixième classe apprise.
+
+## Pipeline
 
 ```text
-Webcam (640×480, miroir)
-  → ROI carrée centrée 300×300 (copie avant annotation)
-  → niveaux de gris + flou gaussien (5×5)
-  → différence absolue avec l'arrière-plan calibré (touche b)
-  → seuillage binaire (T = 30)
-  → morphologie elliptique : ouverture puis fermeture (5×5)
-  → plus grand contour externe + bitwise_and avec le masque nettoyé
-  → silhouette binaire normalisée 64×64 (INTER_NEAREST + copyMakeBorder)
-  → pixels bruts (4 096) ou HOG (1 764 : 9 orientations, 8×8, 2×2, L2-Hys)
-  → k-NN (k = 5) ou SVM RBF (C = 10, gamma = scale)
-  → stabilisation deque(maxlen=5) + Counter (majorité ≥ 3)
-  → commande unique (réarmée au retrait de la main)
+Webcam 640×480, miroir
+  → ROI centrée 300×300, extraite avant annotation
+  → niveaux de gris + flou gaussien 5×5
+  → différence absolue avec le fond calibré
+  → seuillage T=30
+  → ouverture puis fermeture, noyau elliptique 5×5
+  → plus grand contour d’aire ≥ 2500
+  → masque isolé par bitwise_and
+  → silhouette binaire 64×64, ratio conservé, centrage, INTER_NEAREST
+  → pixels bruts (4096) ou HOG (1764)
+  → KNN ou SVM
+  → fenêtre temporelle de 5 images, majorité ≥ 3
+  → commande unique jusqu’au retrait de la main
 ```
 
-Conditions de prise de vue recommandées : caméra fixe, arrière-plan stable et
-contrasté, une seule main dans la ROI, poignet visible et avant-bras le moins
-présent possible.
+Technologies : Python, OpenCV, NumPy, scikit-image, scikit-learn, Matplotlib et joblib.
 
-## Architecture du dépôt
+## Organisation
 
-| Fichier / dossier | Responsabilité |
-|---|---|
-| `config.py` | Paramètres centralisés (ROI, flou, seuil, morphologie, aire min, HOG, chemins relatifs, graine aléatoire `42`, `PreprocessingConfig`). |
-| `preprocessing.py` | Webcam, miroir, extraction ROI, calibration, segmentation, morphologie, extraction par `bitwise_and`, normalisation `64×64` et comparaison des seuils/noyaux. |
-| `features.py` | Vecteurs pixels bruts (`4 096`), descripteurs HOG (`1 764`), chargement déterministe du dataset, matrices alignées et visualisation HOG par geste. |
-| `collect_data.py` | Collecte webcam (anti-doublon, suppression de la dernière capture, sélection participant/geste/session) et vérification du dataset (`--verify`). |
-| `train.py` | Entraînement et comparaison stricte de `M1` à `M4` (`participant_01` + `02` / `participant_03`), export CSV/Markdown, figures et sauvegarde `joblib` de `M4`. |
-| `evaluate.py` | Métriques macro, matrices de confusion, exemples mal classés, temps moyen d'inférence (extraction + prédiction) et ré-évaluation du modèle final. |
-| `app.py` | Application temps réel, stabilisation temporelle, déclenchement unique des commandes, diaporama OpenCV et sauvegardes dans `results/`. |
-| `tests/test_pipeline.py` | Suite de 17 tests unitaires exécutables sans webcam sur images synthétiques. |
-| `results/` | Tableaux (`metrics.csv`, `metrics.md`), figures, captures et grille `tests_systeme.csv`. |
-| `report/rapport.md` | Modèle complet du rapport technique à compléter avec vos résultats réels. |
-| `dataset/`, `models/` | Données et modèles privés, **exclus du dépôt Git** via `.gitignore`. |
+```text
+.
+├── app.py                     # Application temps réel
+├── collect_data.py            # Collecte, transactions et vérification
+├── config.py                  # Paramètres partagés
+├── dataset_provenance.py       # Provenance et validation des PNG
+├── preprocessing.py           # Segmentation et normalisation
+├── features.py                # Pixels et HOG
+├── train.py                   # CLI historique : entraînement + évaluation
+├── evaluate.py                # Évaluation d’un modèle sauvegardé
+├── inspect_dataset.py         # Galerie locale d’inspection
+├── tests/                     # 34 tests automatisés
+├── docs/                      # Architecture, protocole et préparation Git
+├── report/rapport.md          # Modèle de rapport universitaire à compléter
+├── results/                   # Rapports officiels, métriques et matrices
+├── models/README.md           # Documentation publique des modèles
+├── dataset/                   # Local uniquement, ignoré
+├── .gitignore
+├── README.md
+└── requirements.txt
+```
 
-## Installation
+Les modules restent à la racine : leurs imports, les tests et les chemins relatifs utilisent cette organisation. Toutes les commandes suivantes s’exécutent depuis le dossier contenant `config.py` et `dataset/`. Les données, modèles binaires et captures ne sont pas publiés.
+
+## Installation sous Windows
+
+L’exécution officielle a utilisé Python **3.14.0**. Les versions des bibliothèques sont conservées dans les rapports ; `requirements.txt` contient les dépendances directes sans verrouillage de versions.
 
 ```powershell
-cd mini-projet-gestes-main
+git clone https://github.com/Aymane-Oua/hand-gesture-recognition-classical-cv.git
+cd hand-gesture-recognition-classical-cv
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python -B -m unittest discover -s tests -v
 ```
 
-*(Sous Linux/macOS : `source .venv/bin/activate`.)*
+Si l’activation PowerShell est indisponible, utiliser directement `.\.venv\Scripts\python.exe` à la place de `python`. La collecte et l’application demandent une webcam et une session graphique ; les tests utilisent des images synthétiques temporaires et une webcam simulée.
 
-Dépendances installées :
+## Dataset et collecte
 
-```bash
-pip install opencv-python numpy matplotlib scikit-image scikit-learn joblib
-```
+Le dataset officiel contient **921 images réelles**, organisées en cinq dossiers de gestes par participant. Chaque image admissible est un PNG 2D uint8, binaire 0/255, non vide, de dimensions 64×64.
 
-## Guide d'exécution étape par étape
+| Participant | Affectation | session1 | session2 | Session inconnue | Total |
+|---|---|---:|---:|---:|---:|
+| P01 | Train | 125 | 125 | 102 | 352 |
+| P02 | Train | 194 | 125 | 0 | 319 |
+| P03 | Test final | 125 | 125 | 0 | 250 |
+| **Total** | | **444** | **375** | **102** | **921** |
 
-### 1. Tester la calibration et comparer seuils / noyaux (phase 2)
+Les exigences officielles sont au moins 50 images par geste/participant et deux sessions par participant. L’objectif d’organisation de 25 images par geste/session est également atteint : **30/30 quotas**. Les 102 images P01 sans session prouvée restent au train, sans session inventée. Les 250 images synthétiques présentes localement sont exclues du corpus officiel.
+
+Le dataset et son manifeste sont privés. Après un clone, ils doivent être fournis séparément avec l’accord des participants ; aucun téléchargement automatique n’est prévu.
+
+Pour constituer un nouveau corpus, par exemple :
 
 ```powershell
-python preprocessing.py --camera 0
+python collect_data.py --participant participant_01 --session session1 --gesture fist
+python collect_data.py --participant participant_01 --session session2 --gesture fist
 ```
 
-Touches : `b` = calibrer (ROI vide), `t` = seuil `T` (`15 / 30 / 50`),
-`g` = noyau gaussien (`3×3 / 5×5`), `m` = noyau morphologique (`3×3 / 5×5`),
-`c` = sauvegarder la grille de comparaison dans `results/`, `q` = quitter.
+Les choix de participant sont `participant_01`, `participant_02`, `participant_03` ; les sessions sont `session1` et `session2`. Reprendre la même commande conserve les compteurs et évite l’écrasement. Le collecteur bloque les nouvelles prises quand le geste/session atteint 25 images valides.
 
-### 2. Lancer les tests unitaires sans webcam (phase 3)
+Touches : `b` calibre le fond avec la ROI vide ; `1..5` choisit un geste ; `p` change de participant ; `n` change de session ; `Espace` capture ; `d` annule uniquement une nouvelle capture de l’exécution et du participant/session actifs ; `q` quitte. Chaque enregistrement validé reçoit immédiatement une entrée de manifeste.
+
+Pour un contrôle en lecture seule :
 
 ```powershell
-python -m unittest discover -s tests -v
+python -B -c "from collect_data import verify_dataset; r = verify_dataset('dataset'); print('Images reelles:', r['total_valid']); print('Complet:', r['meets_targets']); print('Erreurs:', r['errors'])"
 ```
 
-### 3. Collecter et vérifier le dataset (phase 4)
+Le CLI `python collect_data.py --verify --strict` existe aussi, mais **réécrit le manifeste et produit des rapports**. Il ne convient pas à un audit strictement en lecture seule du corpus figé.
 
-Collecter au moins **50 images par geste**, **3 participants**, **2 sessions
-minimum par participant** (soit **≥ 750 images** `64×64` binaires PNG) avec le
-consentement des participants :
+Une galerie locale peut être produite par `python inspect_dataset.py --dataset dataset --output results/inspection_gallery.html`. Elle nécessite les images privées ; ses décisions sont destinées à l’inspection humaine, sans correction automatique des silhouettes.
+
+## Entraînement des quatre configurations
+
+| Modèle | Représentation | Classificateur | Paramètres |
+|---|---|---|---|
+| M1 | Pixels bruts, 4096 | KNN | `n_neighbors=5` |
+| M2 | Pixels bruts, 4096 | SVM RBF | `C=10, gamma='scale'` |
+| M3 | HOG, 1764 | KNN | `n_neighbors=5` |
+| M4 | HOG, 1764 | SVM RBF | `C=10, gamma='scale'` |
+
+HOG : 9 orientations, cellules 8×8, blocs 2×2, normalisation L2-Hys. Seed 42 lorsque applicable. Le prétraitement est partagé via `config.py` et `preprocessing.py` ; l’apprentissage consomme les silhouettes déjà segmentées.
+
+L’entraînement officiel archivé a été réalisé en phase **fit uniquement**, puis les quatre modèles ont été sauvegardés séparément sous `models/M1.joblib` à `models/M4.joblib`. La procédure et les métadonnées sont dans le [rapport d’entraînement](results/rapport_entrainement_officiel.md). P03 n’a participé à aucun fit, tuning ou choix de modèle.
+
+**Comportement du CLI actuel :** `train.py` entraîne les quatre configurations, puis les évalue automatiquement sur le participant test ; il sauvegarde uniquement M4 dans `final_model.joblib`. Il n’expose pas de mode fit-only sauvegardant les quatre modèles. Les deux phases officielles séparées ont été orchestrées avec les fonctions existantes, sans nouveau point d’entrée CLI.
+
+Commande réelle du workflow historique, pour une reproduction distincte autorisée :
 
 ```powershell
-python collect_data.py --participant participant_01 --session session1
-python collect_data.py --participant participant_01 --session session2
-python collect_data.py --participant participant_02 --session session1
-python collect_data.py --participant participant_02 --session session2
-python collect_data.py --participant participant_03 --session session1
-python collect_data.py --participant participant_03 --session session2
+python train.py --mode official --participants-train participant_01 participant_02 --participant-test participant_03 --results results/reproduction --models-dir models/reproduction
 ```
 
-Touches : `b` = calibrer, `1..5` = geste, `p` = participant, `n` = session,
-`ESPACE` = capturer, `d` / `Retour` = supprimer la dernière capture, `q` = quitter.
+Cette commande lance aussi l’évaluation ; elle n’est pas à exécuter pour régler les modèles sur les résultats finaux de P03. Les sous-dossiers de reproduction évitent d’écraser les livrables officiels.
 
-Vérifier labels, formats, dimensions, binarité, sessions et effectifs :
+## Évaluation officielle
+
+Les quatre modèles sauvegardés ont été évalués sur **250 images de P03**, soit 50 par geste et 25 par geste/session. Aucun réentraînement, tuning ou choix de modèle n’a été effectué.
+
+| Modèle | Accuracy | Precision macro | Recall macro | F1 macro | Temps moyen (ms/image) |
+|---|---:|---:|---:|---:|---:|
+| M1 | 60,40 % | 63,45 % | 60,40 % | 57,86 % | 19,36 |
+| M2 | 63,20 % | 72,40 % | 63,20 % | 60,97 % | 2,16 |
+| M3 | 67,20 % | 66,70 % | 67,20 % | 66,57 % | 9,58 |
+| M4 | 64,80 % | 72,30 % | 64,80 % | 64,72 % | 3,02 |
+
+Le temps inclut l’extraction des features et une prédiction unitaire sur silhouette, avec les pools natifs limités à un thread. Il exclut caméra, lecture disque, segmentation, affichage et stabilisation. Les scores sont descriptifs et ne servent pas à sélectionner une configuration.
+
+- [Rapport final et analyse des erreurs](results/rapport_evaluation_officiel.md).
+- [Comparaison CSV](results/comparaison_modeles.csv).
+- Matrices de confusion : [M1](results/confusion_matrix_M1.png), [M2](results/confusion_matrix_M2.png), [M3](results/confusion_matrix_M3.png), [M4](results/confusion_matrix_M4.png).
+- [Prédictions individuelles](results/predictions_evaluation_officiel.csv).
+- [Métadonnées d’évaluation publiables](docs/metadata_evaluation_publiques.json).
+
+Le CLI existant peut réévaluer un modèle fourni localement dans un dossier distinct :
 
 ```powershell
-python collect_data.py --verify
-python collect_data.py --verify --strict
+python evaluate.py --model models/M4.joblib --participant-test participant_03 --results results/reproduction/M4
 ```
 
-Générer la visualisation HOG des cinq gestes :
+Il affiche les métriques et génère une matrice ainsi que des exemples d’erreurs. Le tableau officiel des quatre modèles reste celui archivé ci-dessus ; il n’est pas remplacé par une nouvelle exécution.
+
+## Application temps réel
+
+Avec le modèle M4 fourni séparément :
 
 ```powershell
-python features.py --dataset dataset --output results/hog_par_geste.png
+python app.py --model models/M4.joblib --camera 0
 ```
 
-### 4. Entraîner et comparer `M1` à `M4` (phase 5)
+Retirer la main et appuyer sur `b` pour calibrer le fond. `s` enregistre les vues de diagnostic locales ; `q` quitte. Le collecteur et l’application partagent miroir, ROI, segmentation et extraction des features. Les paramètres du bundle sont utilisés par défaut ; les surcharges CLI peuvent changer le comportement.
 
-Séparation stricte : `participant_01` + `participant_02` (entraînement) et
-`participant_03` (test, jamais utilisé pour régler les paramètres).
+Un clone sans modèle ne peut pas lancer la reconnaissance. Voir [models/README.md](models/README.md) pour les artefacts attendus et leur accès privé.
 
-```powershell
-python train.py
-python evaluate.py --participant-test participant_03
-```
+## Limites
 
-Sorties générées dans `results/` : `metrics.csv`, `metrics.md`,
-`confusion_matrix_M1..M4.png`, `hog_par_geste.png`, `erreurs_M4.png`, et
-modèle final `M4` dans `models/final_model.joblib`.
+- Segmentation sensible à l’éclairage, au déplacement de caméra, aux ombres et aux objets du fond.
+- Résultats limités à un seul participant test ; ils ne garantissent pas la généralisation à d’autres personnes ou lieux.
+- Confusions importantes sur `open_hand` et `one_finger`, notamment vers `thumbs_up`.
+- Le rejet « aucune main » repose sur la segmentation, sans classe négative apprise.
+- Les paramètres historiques de segmentation ne sont pas enregistrés pour chaque ancienne capture.
+- Dépendances non verrouillées ; versions de l’exécution officielle dans les rapports.
+- Le CLI historique combine fit et évaluation et ne reproduit pas à lui seul les quatre sauvegardes séparées de la phase officielle.
+- Le jeu final P03 doit rester hors des cycles de tuning. Toute évolution guidée par ses scores nécessite une nouvelle validation et un nouveau test indépendant.
 
-### 5. Lancer l'application temps réel (phase 6)
+## Documentation, équipe et accès
 
-```powershell
-python app.py --model models/final_model.joblib --camera 0
-```
+- [Index de documentation](docs/README.md).
+- [Architecture et chemins](docs/architecture.md).
+- [Protocole scientifique et résultats](docs/protocole.md).
+- [Audit de préparation GitHub](docs/preparation_github.md).
+- [Modèle de rapport universitaire](report/rapport.md), à compléter ; il contient des consignes de remise et ne remplace pas les rapports officiels.
+- Membres : **[Nom Prénom — rôle]**, **[Nom Prénom — rôle]**, **[Nom Prénom — rôle]**.
+- Établissement / module : **[À compléter]**.
+- Encadrant : **[À compléter]**.
+- Accès privé autorisé au dataset et aux modèles : **[Lien à compléter]**.
+- Dépôt : [Aymane-Oua/hand-gesture-recognition-classical-cv](https://github.com/Aymane-Oua/hand-gesture-recognition-classical-cv).
 
-Touches : `b` = calibrer/recalibrer (ROI vide), `s` = sauvegarder les captures
-dans `results/`, `q` = quitter (affiche le FPS moyen mesuré).
+Aucun fichier de licence n’est actuellement fourni ; les conditions de redistribution du code restent à préciser. L’équipe a autorisé la publication des images et silhouettes utiles à la documentation et aux résultats. Le dataset complet et les modèles binaires restent distribués séparément.
 
-Renseigner ensuite les essais réels dans `results/tests_systeme.csv` et
-reporter les résultats vérifiés dans `report/rapport.md`.
+## Politique Git
 
-## Confidentialité et Git
+Le dépôt publie le code, les tests, la documentation, les rapports utiles, les CSV, les matrices de confusion et les aperçus de silhouettes autorisés. Il ignore le dataset complet, les modèles binaires, les environnements, les secrets locaux, les captures de diagnostic et les archives de sauvegarde.
 
-Les dossiers `dataset/participant_*/`, `models/*.joblib` et les caches Python
-sont exclus par `.gitignore`. Vérifiez toujours `git status` avant un commit
-afin de ne jamais publier de données personnelles ni de modèles volumineux.
+Les rapports historiques restent inchangés. Leurs liens vers des images privées peuvent ne pas fonctionner sur GitHub. Les documents contenant des chemins personnels restent locaux ; une copie d’évaluation sans chemins machine est fournie dans `docs/`. Les détails de la sélection sont dans l’audit Git.
+
+L’aperçu historique `results/preliminary_erreurs_M4.png` est conservé dans le dépôt avec l’autorisation de l’équipe. Il illustre une exploration préliminaire et ne doit pas être confondu avec les résultats officiels sur P03. L’historique existant est préservé.

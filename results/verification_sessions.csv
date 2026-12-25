@@ -1,0 +1,16 @@
+﻿participant,geste,session1,session2,total_valide,manque_facultatif_session1,manque_facultatif_session2,statut_officiel
+participant_01,fist,22,25,97,3,0,complet
+participant_01,one_finger,20,25,45,5,0,incomplet
+participant_01,two_fingers,22,25,69,3,0,complet
+participant_01,open_hand,17,22,39,8,3,incomplet
+participant_01,thumbs_up,18,19,67,7,6,complet
+participant_02,fist,30,25,55,0,0,complet
+participant_02,one_finger,34,25,59,0,0,complet
+participant_02,two_fingers,42,25,67,0,0,complet
+participant_02,open_hand,64,25,89,0,0,complet
+participant_02,thumbs_up,26,25,51,0,0,complet
+participant_03,fist,25,25,50,0,0,complet
+participant_03,one_finger,25,25,50,0,0,complet
+participant_03,two_fingers,25,25,50,0,0,complet
+participant_03,open_hand,25,25,50,0,0,complet
+participant_03,thumbs_up,25,25,50,0,0,complet

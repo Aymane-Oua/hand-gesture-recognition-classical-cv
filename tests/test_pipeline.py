@@ -23,6 +23,7 @@ from collect_data import (
     build_capture_filename,
     delete_last_capture,
     extract_session_from_name,
+    save_capture,
     should_accept_capture,
     verify_dataset,
 )
@@ -278,10 +279,9 @@ class TestCollectAndEvaluate(unittest.TestCase):
             root = Path(tmpdir)
             cls_dir = root / "participant_01" / "fist"
             cls_dir.mkdir(parents=True)
-            file_path = cls_dir / build_capture_filename(
-                "participant_01", "fist", "session1", 0, timestamp="20261224_193000"
+            file_path = save_capture(
+                cls_dir, "participant_01", "fist", "session1", sil, 0
             )
-            cv2.imwrite(str(file_path), sil)
             (root / "participant_01" / "label_invalide").mkdir()
 
             report = verify_dataset(root, min_per_gesture=1, min_sessions=1)
@@ -289,7 +289,9 @@ class TestCollectAndEvaluate(unittest.TestCase):
             self.assertEqual(len(report["errors"]), 1)
 
             history = [file_path]
-            removed = delete_last_capture(history)
+            removed = delete_last_capture(
+                history, root, "participant_01", "session1"
+            )
             self.assertEqual(removed, file_path)
             self.assertFalse(file_path.exists())
 
