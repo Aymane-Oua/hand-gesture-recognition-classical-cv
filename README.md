@@ -50,13 +50,13 @@ Technologies : Python, OpenCV, NumPy, scikit-image, scikit-learn, Matplotlib et 
 ├── config.py                  # Paramètres partagés
 ├── dataset_provenance.py       # Provenance et validation des PNG
 ├── preprocessing.py           # Segmentation et normalisation
+├── segmentation_diagnostics.py # Observation visuelle optionnelle
 ├── features.py                # Pixels et HOG
 ├── train.py                   # CLI historique : entraînement + évaluation
 ├── evaluate.py                # Évaluation d’un modèle sauvegardé
 ├── inspect_dataset.py         # Galerie locale d’inspection
-├── tests/                     # 34 tests automatisés
+├── tests/                     # 79 méthodes de test identifiées
 ├── docs/                      # Architecture, protocole et préparation Git
-├── report/rapport.md          # Modèle de rapport universitaire à compléter
 ├── results/                   # Rapports officiels, métriques et matrices
 ├── models/README.md           # Documentation publique des modèles
 ├── dataset/                   # Local uniquement, ignoré
@@ -80,7 +80,7 @@ python -m pip install -r requirements.txt
 python -B -m unittest discover -s tests -v
 ```
 
-Si l’activation PowerShell est indisponible, utiliser directement `.\.venv\Scripts\python.exe` à la place de `python`. La collecte et l’application demandent une webcam et une session graphique ; les tests utilisent des images synthétiques temporaires et une webcam simulée.
+Si l’activation PowerShell est indisponible, utiliser directement `.\.venv\Scripts\python.exe` à la place de `python`. La collecte et l’application demandent une webcam et une session graphique ; les tests utilisent des images synthétiques temporaires et une webcam simulée. Les quatre fichiers de `tests/` contiennent **79 méthodes de test**. Leur réussite est consignée dans un rapport antérieur ; ces tests n’ont pas été réexécutés pendant la présente préparation du README.
 
 ## Dataset et collecte
 
@@ -170,13 +170,31 @@ Il affiche les métriques et génère une matrice ainsi que des exemples d’err
 
 ## Application temps réel
 
-Avec le modèle M4 fourni séparément :
+M3 est utilisé par défaut, avec le fichier local `models/M3.joblib` fourni séparément :
 
 ```powershell
-python app.py --model models/M4.joblib --camera 0
+python app.py --camera 0
 ```
 
 Retirer la main et appuyer sur `b` pour calibrer le fond. `s` enregistre les vues de diagnostic locales ; `q` quitte. Le collecteur et l’application partagent miroir, ROI, segmentation et extraction des features. Les paramètres du bundle sont utilisés par défaut ; les surcharges CLI peuvent changer le comportement.
+
+Les quatre modèles restent sélectionnables, par exemple avec `--model models/M4.joblib`. Le choix de M3 pour l’application a été demandé après consultation des résultats P03 : ces résultats archivés restent inchangés et ne sont pas une nouvelle évaluation indépendante du choix effectué.
+
+La résolution réelle est affichée, les échecs de lecture sont bornés et les captures sont créées sans écrasement. Les tests de l’application et du diagnostic utilisent une caméra simulée ; aucun essai physique n’est revendiqué par ces tests.
+
+### Diagnostic visuel de segmentation
+
+Pendant l’exécution, appuyer sur **`d`** pour activer ou désactiver le diagnostic sans redémarrer. Les calculs supplémentaires et les deux fenêtres de diagnostic sont désactivés au lancement. Calibrer le fond avec **`b`**, main retirée de la ROI.
+
+La grille montre neuf panneaux : ROI originale, fond calibré en niveaux de gris filtrés, différence absolue, masque après threshold, opening, closing, tous les contours externes du masque final, candidat retenu avec sa Bounding Box et silhouette finale 64×64. Les bandeaux sont séparés des vignettes.
+
+Les mesures indiquent l’état de calibration, le seuil de différence, l’aire minimale, l’aire retenue, le nombre de contours avant/après morphologie, les pixels blancs et les valeurs uniques des masques. Un rejet est expliqué : fond absent, aucun contour, aire insuffisante ou silhouette absente/vide.
+
+Une seconde fenêtre donne **tous** les contours externes des trois masques (brut, opening, closing), avec leurs aires et leurs boîtes `(x, y, largeur, hauteur)` dans la ROI. Utiliser **`[`** et **`]`** pour changer de page. Les identifiants sont locaux à chaque trame et étape, sans suivi temporel. L’astérisque marque le candidat choisi ; il peut rester rejeté si son aire est insuffisante.
+
+L’opening est recalculé à partir du masque brut avec le même noyau, uniquement pour observation. Le closing, la sélection et la silhouette affichés viennent du résultat original : le diagnostic ne change aucun seuil, paramètre ou choix de contour. Le mode actif ajoute un coût d’affichage et ne sert pas à mesurer les performances du mode normal.
+
+Sans calibration ou pendant une erreur de lecture, le diagnostic l’indique explicitement et ne présente pas les anciens masques comme une nouvelle mesure. **`b`**, **`s`** et **`q`** gardent leur comportement. La touche `s` sauvegarde toujours les vues habituelles ; ce mode n’enregistre pas automatiquement les fenêtres de diagnostic ni les données intermédiaires.
 
 Un clone sans modèle ne peut pas lancer la reconnaissance. Voir [models/README.md](models/README.md) pour les artefacts attendus et leur accès privé.
 
@@ -197,18 +215,19 @@ Un clone sans modèle ne peut pas lancer la reconnaissance. Voir [models/README.
 - [Architecture et chemins](docs/architecture.md).
 - [Protocole scientifique et résultats](docs/protocole.md).
 - [Audit de préparation GitHub](docs/preparation_github.md).
-- [Modèle de rapport universitaire](report/rapport.md), à compléter ; il contient des consignes de remise et ne remplace pas les rapports officiels.
-- Membres : **[Nom Prénom — rôle]**, **[Nom Prénom — rôle]**, **[Nom Prénom — rôle]**.
-- Établissement / module : **[À compléter]**.
-- Encadrant : **[À compléter]**.
-- Accès privé autorisé au dataset et aux modèles : **[Lien à compléter]**.
+- Réalisé par : **Ouabdelmoumen Aymane** et **Trougouty Ilyass**.
+- Établissement : **ENIAD — École Nationale de l'Intelligence Artificielle et du Digital**.
+- Filière : **Ingénierie de l'Intelligence Artificielle**.
+- Professeur : **Pr. Ali EL Habchi**.
+- Année universitaire : **2026–2027**.
+- Le rapport académique est conservé localement pour une remise séparée via Google Classroom.
 - Dépôt : [Aymane-Oua/hand-gesture-recognition-classical-cv](https://github.com/Aymane-Oua/hand-gesture-recognition-classical-cv).
 
 Aucun fichier de licence n’est actuellement fourni ; les conditions de redistribution du code restent à préciser. L’équipe a autorisé la publication des images et silhouettes utiles à la documentation et aux résultats. Le dataset complet et les modèles binaires restent distribués séparément.
 
 ## Politique Git
 
-Le dépôt publie le code, les tests, la documentation, les rapports utiles, les CSV, les matrices de confusion et les aperçus de silhouettes autorisés. Il ignore le dataset complet, les modèles binaires, les environnements, les secrets locaux, les captures de diagnostic et les archives de sauvegarde.
+Le dépôt publie le code, les tests, la documentation technique, les résultats expérimentaux, les CSV, les matrices de confusion et les aperçus de silhouettes autorisés. Le rapport académique complet (MD, DOCX et PDF) est réservé à la remise via Google Classroom et ne doit pas être ajouté à un commit GitHub. Le dataset complet, les modèles binaires, les environnements, les secrets locaux, les captures de diagnostic et les archives de sauvegarde sont ignorés par Git.
 
 Les rapports historiques restent inchangés. Leurs liens vers des images privées peuvent ne pas fonctionner sur GitHub. Les documents contenant des chemins personnels restent locaux ; une copie d’évaluation sans chemins machine est fournie dans `docs/`. Les détails de la sélection sont dans l’audit Git.
 

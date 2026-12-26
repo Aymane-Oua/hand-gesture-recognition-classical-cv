@@ -50,16 +50,19 @@ def open_camera(
     width: int = config.FRAME_WIDTH,
     height: int = config.FRAME_HEIGHT,
 ) -> cv2.VideoCapture:
-    """Ouvre la webcam, demande la résolution cible et vérifie son ouverture."""
+    """Ouvre la webcam et demande la résolution, avec nettoyage si échec."""
     cap = cv2.VideoCapture(camera_index)
-    if not cap.isOpened():
+    try:
+        if not cap.isOpened():
+            raise RuntimeError(
+                f"Impossible d'ouvrir la caméra d'index {camera_index}. "
+                "Vérifiez qu'une webcam est branchée et non utilisée ailleurs."
+            )
+        cap.set(cv2.CAP_PROP_FRAME_WIDTH, width)
+        cap.set(cv2.CAP_PROP_FRAME_HEIGHT, height)
+    except BaseException:
         cap.release()
-        raise RuntimeError(
-            f"Impossible d'ouvrir la caméra d'index {camera_index}. "
-            "Vérifiez qu'une webcam est branchée et non utilisée ailleurs."
-        )
-    cap.set(cv2.CAP_PROP_FRAME_WIDTH, width)
-    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, height)
+        raise
     return cap
 
 

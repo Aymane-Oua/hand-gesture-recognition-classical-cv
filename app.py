@@ -16,6 +16,7 @@ Commandes du diaporama :
 Touches clavier :
     b   calibrer / recalibrer l'arrière-plan (ROI vide)
     s   sauvegarder la capture des étapes de traitement dans results/
+    d   activer / désactiver le diagnostic visuel de segmentation
     q   quitter proprement
 
 Usage :
@@ -26,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import time
+import uuid
 from collections import Counter, deque
 from pathlib import Path
 from typing import Any, Deque, Dict, Optional
@@ -33,9 +35,14 @@ from typing import Any, Deque, Dict, Optional
 import cv2
 import joblib
 import numpy as np
+from sklearn.exceptions import NotFittedError
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.svm import SVC
+from sklearn.utils.validation import check_is_fitted
 
 import config
-from features import extract_features
+from features import EXPECTED_SHAPE, HOG_PARAMS, extract_features
+from segmentation_diagnostics import SegmentationDiagnostic
 from preprocessing import (
     SegmentationResult,
     apply_mirror,
@@ -46,10 +53,44 @@ from preprocessing import (
     segment_hand,
 )
 
+DEFAULT_APP_MODEL = config.MODELS_DIR / "M3.joblib"
+MAX_READ_FAILURES = 30
+READ_RETRY_DELAY_MS = 50
+
+
+class FrameRateMeter:
+    """Mesure le débit global et lisse les intervalles entre images valides."""
+
+    def __init__(self) -> None:
+        self.started = time.perf_counter()
+        self.previous: Optional[float] = None
+        self.frames = 0
+        self.fps = 0.0
+
+    def update(self, now: Optional[float] = None) -> float:
+        """Compte une image ; le premier échantillon n'invente pas de FPS."""
+        current = time.perf_counter() if now is None else now
+        if self.previous is not None and current > self.previous:
+            instant = 1.0 / (current - self.previous)
+            self.fps = instant if self.fps == 0.0 else (
+                0.9 * self.fps + 0.1 * instant
+            )
+        self.previous = current
+        self.frames += 1
+        return self.fps
+
+    def average(self, now: Optional[float] = None) -> float:
+        """Retourne images / durée écoulée, incidents de lecture compris."""
+        current = time.perf_counter() if now is None else now
+        elapsed = current - self.started
+        return self.frames / elapsed if elapsed > 0.0 else 0.0
+
 
 def _to_opencv_ascii(text: str) -> str:
     """Remplace les accents pour un rendu propre avec cv2.FONT_HERSHEY."""
-    table = str.maketrans("éèêëàâîïôùûçÉÈÊËÀÂÎÏÔÙÛÇ", "eeeeaaiiouucEEEEAAIIOUUC")
+    table = str.maketrans(
+        "éèêëàâîïôùûçÉÈÊËÀÂÎÏÔÙÛÇ", "eeeeaaiiouucEEEEAAIIOUUC"
+    )
     return text.translate(table)
 
 
@@ -102,7 +143,7 @@ class GestureStabilizer:
 
 
 class Slideshow:
-    """Application de démonstration : diaporama simple dans une fenêtre OpenCV."""
+    """Diaporama de démonstration dans une fenêtre OpenCV."""
 
     def __init__(
         self,
@@ -118,7 +159,7 @@ class Slideshow:
         self.last_advance = time.time()
 
     def apply(self, gesture: str) -> str:
-        """Exécute la commande associée au geste confirmé et retourne son nom."""
+        """Exécute la commande du geste confirmé et retourne son nom."""
         command = self.commands[gesture]
         if command == "Lecture":
             self.playing = True
@@ -130,11 +171,13 @@ class Slideshow:
             self.index = (self.index + 1) % self.n_slides
             self.last_advance = time.time()
         elif command == "Valider":
-            self.validated = self.selected if self.selected is not None else self.index
+            self.validated = (
+                self.selected if self.selected is not None else self.index
+            )
         return command
 
     def tick(self, now: Optional[float] = None) -> None:
-        """Avance automatiquement toutes les 2 s lorsque le mode Lecture est actif."""
+        """Avance toutes les 2 s lorsque le mode Lecture est actif."""
         current = time.time() if now is None else now
         if self.playing and current - self.last_advance >= 2.0:
             self.index = (self.index + 1) % self.n_slides
@@ -211,19 +254,108 @@ class Slideshow:
         return img
 
 
+def validate_model_bundle(bundle: Any) -> None:
+    """Refuse un modèle non entraîné ou incompatible, sans appeler predict."""
+    if not isinstance(bundle, dict):
+        raise ValueError("Bundle invalide : dictionnaire attendu.")
+    required = {
+        "model", "feature_type", "preprocessing_params", "hog_params",
+        "gestures", "commands",
+    }
+    missing = required.difference(bundle)
+    if missing:
+        raise ValueError("Champs manquants : " + ", ".join(sorted(missing)))
+    kind = bundle["feature_type"]
+    if kind not in ("pixels", "hog"):
+        raise ValueError("feature_type doit être 'pixels' ou 'hog'.")
+    model = bundle["model"]
+    if not isinstance(model, (KNeighborsClassifier, SVC)):
+        raise ValueError("Classificateur incompatible : KNN ou SVC attendu.")
+    try:
+        check_is_fitted(model)
+    except (NotFittedError, TypeError) as exc:
+        raise ValueError("Le classificateur n'est pas entraîné.") from exc
+    expected_dim = (
+        config.PIXELS_FEATURE_DIM
+        if kind == "pixels" else config.HOG_FEATURE_DIM
+    )
+    if getattr(model, "n_features_in_", None) != expected_dim:
+        raise ValueError(
+            f"Dimension de features incompatible : {expected_dim} attendue."
+        )
+    if bundle.get("feature_dimension", expected_dim) != expected_dim:
+        raise ValueError("feature_dimension ne correspond pas au modèle.")
+    classes = np.asarray(getattr(model, "classes_", []))
+    if (
+        classes.ndim != 1 or len(classes) != len(config.GESTURES)
+        or set(classes.tolist()) != set(config.GESTURES)
+    ):
+        raise ValueError("Classes du modèle incompatibles avec les 5 gestes.")
+    gestures = bundle["gestures"]
+    if (
+        not isinstance(gestures, (list, tuple))
+        or len(gestures) != len(config.GESTURES)
+        or set(gestures) != set(config.GESTURES)
+    ):
+        raise ValueError("La liste gestures est incompatible.")
+    if "classes" in bundle and bundle["classes"] != classes.tolist():
+        raise ValueError("L'ordre des classes déclaré contredit l'estimateur.")
+    if bundle["commands"] != config.COMMANDS:
+        raise ValueError("Les commandes ne correspondent pas aux labels.")
+    expected_preprocessing = config.DEFAULT_PREPROCESSING_CONFIG.to_dict()
+    if bundle["preprocessing_params"] != expected_preprocessing:
+        raise ValueError("Paramètres de preprocessing incompatibles.")
+    if (
+        bundle["hog_params"] != HOG_PARAMS
+        or HOG_PARAMS != config.HOG_PARAMS
+        or EXPECTED_SHAPE != (config.SILHOUETTE_SIZE,) * 2
+    ):
+        raise ValueError("HOG ou taille de silhouette incompatibles.")
+    if isinstance(model, KNeighborsClassifier):
+        if model.n_neighbors != config.KNN_NEIGHBORS:
+            raise ValueError("KNN incompatible : n_neighbors=5 attendu.")
+    elif (
+        model.kernel != config.SVM_KERNEL or model.C != config.SVM_C
+        or model.gamma != config.SVM_GAMMA
+        or model.random_state != config.RANDOM_SEED
+    ):
+        raise ValueError("SVM incompatible avec les paramètres officiels.")
+    if (
+        "model_params" in bundle
+        and model.get_params() != bundle["model_params"]
+    ):
+        raise ValueError("Les paramètres déclarés contredisent l'estimateur.")
+    name = bundle.get("model_name")
+    if name in {"M1", "M2", "M3", "M4"}:
+        expected_kind = "pixels" if name in {"M1", "M2"} else "hog"
+        expected_type = KNeighborsClassifier if name in {"M1", "M3"} else SVC
+        if kind != expected_kind or not isinstance(model, expected_type):
+            raise ValueError(f"Configuration incohérente avec le nom {name}.")
+    if "feature_params" in bundle:
+        expected_features = HOG_PARAMS if kind == "hog" else {
+            "shape": (64, 64), "flatten_order": "C",
+            "scale_divisor": 255.0, "dtype": "float32",
+        }
+        if bundle["feature_params"] != expected_features:
+            raise ValueError("Paramètres de features incompatibles.")
+
+
 def load_model_bundle(model_path: Path | str) -> Dict[str, Any]:
-    """Charge le modèle sauvegardé et valide les champs essentiels."""
+    """Charge un bundle local de confiance, sans apprentissage automatique."""
     path = Path(model_path)
     if not path.exists():
         raise FileNotFoundError(
             f"Modèle introuvable : {path}. "
-            "Collectez le dataset puis lancez d'abord train.py."
+            "Fournissez un modèle existant avec --model models/M3.joblib "
+            "(ou M1, M2, M4). Aucun entraînement n'est lancé."
         )
-    bundle = joblib.load(path)
-    if not isinstance(bundle, dict) or "model" not in bundle:
-        raise ValueError(f"Format de modèle invalide dans {path}.")
-    if "feature_type" not in bundle:
-        raise ValueError(f"Champ 'feature_type' manquant dans {path}.")
+    try:
+        bundle = joblib.load(path)
+        validate_model_bundle(bundle)
+    except Exception as exc:
+        raise ValueError(
+            f"Modèle absent, illisible ou incompatible ({path}) : {exc}"
+        ) from exc
     return bundle
 
 
@@ -231,7 +363,7 @@ def resolve_preprocessing_params(
     bundle: Dict[str, Any],
     args: argparse.Namespace,
 ) -> Dict[str, Any]:
-    """Utilise les paramètres sauvegardés avec le modèle (surcharge CLI possible)."""
+    """Résout les paramètres sauvegardés et les surcharges CLI éventuelles."""
     params = config.DEFAULT_PREPROCESSING_CONFIG.to_dict()
     saved_params = bundle.get("preprocessing_params")
     if isinstance(saved_params, dict):
@@ -244,6 +376,21 @@ def resolve_preprocessing_params(
         params["morph_kernel"] = args.morph
     if args.min_area is not None:
         params["min_contour_area"] = args.min_area
+    for name in ("gaussian_kernel", "morph_kernel"):
+        value = params[name]
+        if not isinstance(value, int) or value < 1 or value % 2 == 0:
+            raise ValueError(f"{name} doit être un entier positif impair.")
+    if (
+        not isinstance(params["threshold"], int)
+        or not 0 <= params["threshold"] <= 255
+    ):
+        raise ValueError("Le seuil doit être un entier dans [0, 255].")
+    area = params["min_contour_area"]
+    if (
+        not isinstance(area, (int, float))
+        or not np.isfinite(area) or area <= 0
+    ):
+        raise ValueError("L'aire minimale doit être positive et finie.")
     return params
 
 
@@ -253,17 +400,47 @@ def save_processing_snapshot(
     label_name: str,
     results_dir: Path,
 ) -> Path:
-    """Sauvegarde les étapes de traitement et le flux annoté dans results/."""
+    """Crée deux PNG exclusifs et nettoie la tentative en cas d'échec."""
+    payloads = []
+    for image in (view, webcam_display):
+        if (
+            not isinstance(image, np.ndarray) or not image.size
+            or image.dtype != np.uint8 or image.ndim not in (2, 3)
+        ):
+            raise ValueError("Capture invalide : image uint8 requise.")
+        try:
+            ok, encoded = cv2.imencode(".png", image)
+        except cv2.error as exc:
+            raise OSError("Impossible d'encoder la capture PNG.") from exc
+        if not ok:
+            raise OSError("Impossible d'encoder la capture PNG.")
+        payloads.append(encoded.tobytes())
     results_dir.mkdir(parents=True, exist_ok=True)
     stamp = time.strftime("%Y%m%d_%H%M%S")
-    safe_name = label_name.lower().replace(" ", "_")
-    steps_path = results_dir / f"capture_{safe_name}_{stamp}.png"
-    flux_path = results_dir / f"flux_{safe_name}_{stamp}.png"
-    if not cv2.imwrite(str(steps_path), view):
-        raise OSError(f"Échec d'écriture de la capture : {steps_path}")
-    if not cv2.imwrite(str(flux_path), webcam_display):
-        raise OSError(f"Échec d'écriture du flux : {flux_path}")
-    return steps_path
+    safe_name = "".join(
+        c if c.isalnum() or c == "_" else "_" for c in label_name.lower()
+    )
+    for _ in range(10):
+        suffix = f"{stamp}_{uuid.uuid4().hex}"
+        paths = [
+            results_dir / f"{prefix}_{safe_name}_{suffix}.png"
+            for prefix in ("capture", "flux")
+        ]
+        created = []
+        try:
+            for path, payload in zip(paths, payloads):
+                with path.open("xb") as target:
+                    created.append(path)
+                    if target.write(payload) != len(payload):
+                        raise OSError("Écriture PNG incomplète.")
+        except BaseException as exc:
+            for path in created:
+                path.unlink(missing_ok=True)
+            if isinstance(exc, FileExistsError):
+                continue
+            raise
+        return paths[0]
+    raise OSError("Impossible de réserver des noms de captures uniques.")
 
 
 def parse_args() -> argparse.Namespace:
@@ -271,7 +448,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Reconnaissance de gestes de la main en temps réel."
     )
-    parser.add_argument("--model", default=str(config.FINAL_MODEL_PATH))
+    parser.add_argument("--model", default=str(DEFAULT_APP_MODEL))
     parser.add_argument("--camera", type=int, default=config.CAMERA_INDEX)
     parser.add_argument("--results", default=str(config.RESULTS_DIR))
     parser.add_argument("--threshold", type=int, default=None)
@@ -282,44 +459,99 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> None:
-    """Lance la boucle d'acquisition, prédiction, stabilisation et commandes."""
+    """Lance acquisition, prédiction, stabilisation et commandes."""
     args = parse_args()
-    bundle = load_model_bundle(args.model)
+    try:
+        bundle = load_model_bundle(args.model)
+        params = resolve_preprocessing_params(bundle, args)
+    except (OSError, ValueError) as exc:
+        raise SystemExit(f"Erreur de modèle/configuration : {exc}") from exc
     model = bundle["model"]
     kind = str(bundle["feature_type"])
-    params = resolve_preprocessing_params(bundle, args)
     commands = bundle.get("commands", config.COMMANDS)
 
     print(f"Modèle chargé : {args.model} (caractéristiques : {kind})")
     print(f"Paramètres de prétraitement : {params}")
+    if params != bundle["preprocessing_params"]:
+        print("[AVERTISSEMENT] Surcharges CLI différentes du bundle.")
     print("Retirez la main de la ROI puis appuyez sur 'b' pour calibrer.")
-    print("Touches : b=calibrer | s=sauvegarder captures dans results/ | q=quitter")
+    print("Touches : b=calibrer | s=capturer dans results/ | q=quitter")
+    print("          d=diagnostic visuel | [ / ]=pages des contours")
 
-    cap = open_camera(
-        args.camera, int(params["frame_width"]), int(params["frame_height"])
-    )
+    cap = None
     background: Optional[np.ndarray] = None
     stabilizer = GestureStabilizer()
     slideshow = Slideshow(commands=commands)
+    diagnostic = SegmentationDiagnostic()
 
-    fps = 0.0
-    fps_sum = 0.0
-    fps_count = 0
-    previous = time.perf_counter()
+    rate = FrameRateMeter()
+    failures = 0
+    actual_size = None
     last_command = "-"
 
     try:
+        cap = open_camera(
+            args.camera, int(params["frame_width"]),
+            int(params["frame_height"]),
+        )
+        requested = f"{params['frame_width']}x{params['frame_height']}"
+        print(f"Résolution demandée : {requested}.")
         while True:
-            ok, frame = cap.read()
-            if not ok or frame is None:
+            try:
+                ok, frame = cap.read()
+            except (cv2.error, OSError, RuntimeError) as exc:
+                print(f"[AVERTISSEMENT] Lecture webcam impossible : {exc}")
+                ok, frame = False, None
+            valid = (
+                isinstance(frame, np.ndarray) and frame.dtype == np.uint8
+                and frame.ndim == 3 and frame.shape[2] == 3
+                and frame.shape[0] > 0 and frame.shape[1] > 0
+            )
+            if not ok or not valid:
+                failures += 1
+                stabilizer.update(None)
+                last_command = "-"
+                notice = (
+                    f"Lecture webcam impossible "
+                    f"({failures}/{MAX_READ_FAILURES}). q=quitter"
+                )
+                print(f"[AVERTISSEMENT] {notice}")
+                panel = np.zeros(
+                    (config.FRAME_HEIGHT, config.FRAME_WIDTH, 3), np.uint8
+                )
+                cv2.putText(panel, notice, (8, 32), cv2.FONT_HERSHEY_SIMPLEX,
+                            0.5, (0, 0, 255), 1, cv2.LINE_AA)
+                cv2.imshow("Flux webcam - ROI", panel)
+                if diagnostic.enabled:
+                    diagnostic.show(
+                        None, background, None, params, available=False
+                    )
+                key = cv2.waitKey(READ_RETRY_DELAY_MS) & 0xFF
+                if key == ord("q"):
+                    break
+                diagnostic.handle_key(key)
+                if failures >= MAX_READ_FAILURES:
+                    print("[ERREUR] Trop d'échecs de lecture ; arrêt caméra.")
+                    break
                 continue
 
-            now_perf = time.perf_counter()
-            instant_fps = 1.0 / max(now_perf - previous, 1e-6)
-            fps = instant_fps if fps == 0.0 else 0.9 * fps + 0.1 * instant_fps
-            previous = now_perf
-            fps_sum += instant_fps
-            fps_count += 1
+            failures = 0
+            size = (frame.shape[1], frame.shape[0])
+            if size != actual_size:
+                if actual_size is not None:
+                    background = None
+                    stabilizer.update(None)
+                    last_command = "-"
+                    print("Résolution changée : recalibrez le fond avec b.")
+                actual_size = size
+                print(f"Résolution obtenue : {size[0]}x{size[1]}.")
+                if size != (params["frame_width"], params["frame_height"]):
+                    print(
+                        "[AVERTISSEMENT] Résolution différente de la demande."
+                    )
+                if min(size) < params["roi_size"]:
+                    print("[AVERTISSEMENT] Trame trop petite : ROI réduite.")
+            fps = rate.update()
 
             frame = apply_mirror(frame, bool(params["mirror_frame"]))
             roi, (x1, y1, x2, y2) = extract_roi(frame, int(params["roi_size"]))
@@ -336,7 +568,7 @@ def main() -> None:
                     morph_kernel=int(params["morph_kernel"]),
                     min_area=float(params["min_contour_area"]),
                 )
-                # Le classificateur n'est JAMAIS appelé si aucune main n'est détectée
+                # Aucune prédiction si la segmentation ne trouve pas de main.
                 if result.present and result.silhouette is not None:
                     features = extract_features(result.silhouette, kind)
                     prediction = str(model.predict(features.reshape(1, -1))[0])
@@ -344,7 +576,7 @@ def main() -> None:
             triggered = stabilizer.update(prediction)
             if triggered is not None:
                 last_command = slideshow.apply(triggered)
-                print(f"Geste confirmé : {triggered} -> commande : {last_command}")
+                print(f"Geste confirmé : {triggered} -> {last_command}")
             slideshow.tick()
 
             if background is None:
@@ -364,7 +596,14 @@ def main() -> None:
 
             cv2.rectangle(webcam_display, (x1, y1), (x2, y2), roi_color, 2)
             cv2.rectangle(
-                webcam_display, (0, 0), (webcam_display.shape[1], 32), (0, 0, 0), -1
+                webcam_display, (0, 0), (webcam_display.shape[1], 56),
+                (0, 0, 0), -1,
+            )
+            cv2.putText(
+                webcam_display,
+                f"Webcam {size[0]}x{size[1]} | demande {requested}",
+                (8, 46), cv2.FONT_HERSHEY_SIMPLEX, 0.48,
+                (255, 255, 255), 1, cv2.LINE_AA,
             )
             cv2.putText(
                 webcam_display,
@@ -396,26 +635,48 @@ def main() -> None:
             cv2.imshow("Flux webcam - ROI", webcam_display)
             cv2.imshow("Gestes de la main - etapes", view)
             cv2.imshow("Diaporama commande par gestes", slideshow.render())
+            if diagnostic.enabled:
+                diagnostic.show(roi, background, result, params)
 
             key = cv2.waitKey(1) & 0xFF
             if key == ord("q"):
                 break
+            diagnostic.handle_key(key)
             if key == ord("b"):
-                background = capture_background(roi, int(params["gaussian_kernel"]))
+                background = capture_background(
+                    roi, int(params["gaussian_kernel"])
+                )
                 stabilizer.update(None)
+                last_command = "-"
                 print("Arrière-plan mémorisé et historique réinitialisé.")
             elif key == ord("s"):
                 tag = prediction if prediction is not None else "aucune_main"
-                saved_path = save_processing_snapshot(
-                    view, webcam_display, tag, Path(args.results)
-                )
-                print(f"Captures enregistrées dans results/ : {saved_path}")
+                try:
+                    saved_path = save_processing_snapshot(
+                        view, webcam_display, tag, Path(args.results)
+                    )
+                except (OSError, ValueError) as exc:
+                    print(f"[ERREUR] Capture non enregistrée : {exc}")
+                else:
+                    print(f"Captures enregistrées : {saved_path}")
+    except KeyboardInterrupt:
+        print("Arrêt demandé au clavier.")
     finally:
-        cap.release()
-        cv2.destroyAllWindows()
+        stopped = time.perf_counter()
+        try:
+            if cap is not None:
+                cap.release()
+        finally:
+            try:
+                diagnostic.close()
+            finally:
+                cv2.destroyAllWindows()
 
-    if fps_count > 0:
-        print(f"FPS moyen mesuré sur {fps_count} images : {fps_sum / fps_count:.2f}")
+    if rate.frames > 0:
+        print(
+            f"FPS global sur {rate.frames} images : "
+            f"{rate.average(stopped):.2f}"
+        )
 
 
 if __name__ == "__main__":

@@ -1,4 +1,10 @@
 # Environnements et caches Python
+# Documents académiques privés, remis séparément
+/report/
+/docs/rapport_gestes_main.tex
+/rapport_audit_etape_1.md
+/livraison_privee/
+
 .venv/
 venv/
 env/
