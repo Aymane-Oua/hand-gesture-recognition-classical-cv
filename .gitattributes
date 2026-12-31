@@ -1,0 +1,5 @@
+/dataset/provenance.csv text eol=lf
+/metadata/*.csv text eol=lf
+/metadata/*.json text eol=lf
+/dataset/**/*.png -text
+/models/M[1-4].joblib -text

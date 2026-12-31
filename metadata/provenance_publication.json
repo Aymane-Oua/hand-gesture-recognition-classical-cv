@@ -1,0 +1,19 @@
+{
+  "real_images": 921,
+  "excluded_synthetic_images": 250,
+  "unknown_sessions_P01": 102,
+  "original_manifest_sha256": "813d04b5a2d05760d4e9f6133a6759dbaf3d89a0bb30a6a834742dc55c7372f3",
+  "published_manifest_sha256": "bbf89a8f880996b556f59e0197c5a37da5b053b0fc379ca2dcd04ebcaa37bfb6",
+  "preserved_fields": [
+    "path",
+    "participant",
+    "geste",
+    "session",
+    "fichier",
+    "origin",
+    "statut",
+    "evidence"
+  ],
+  "transformation": "Sélection des lignes origin=real, sans modification des champs.",
+  "training_metadata": "results/entrainement_officiel_metadata.json"
+}

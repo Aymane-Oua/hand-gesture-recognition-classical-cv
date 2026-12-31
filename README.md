@@ -58,16 +58,19 @@ Technologies : Python, OpenCV, NumPy, scikit-image, scikit-learn, Matplotlib et 
 ├── tests/                     # 79 méthodes de test identifiées
 ├── docs/                      # Architecture, protocole et préparation Git
 ├── results/                   # Rapports officiels, métriques et matrices
-├── models/README.md           # Documentation publique des modèles
-├── dataset/                   # Local uniquement, ignoré
+├── models/                    # M1–M4 et documentation
+├── dataset/                   # 921 silhouettes réelles et provenance.csv
+├── metadata/                  # Empreintes et provenance de publication
+├── .gitattributes             # Git LFS limité à la vidéo
 ├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
 
-Les modules restent à la racine : leurs imports, les tests et les chemins relatifs utilisent cette organisation. Toutes les commandes suivantes s’exécutent depuis le dossier contenant `config.py` et `dataset/`. Les données, modèles binaires et captures ne sont pas publiés.
+Les modules restent à la racine : leurs imports, les tests et les chemins relatifs utilisent cette organisation. Toutes les commandes suivantes s’exécutent depuis le dossier contenant `config.py` et `dataset/`. Le corpus réel et les quatre modèles accompagnent le code. Les captures de diagnostic et les images synthétiques restent exclues.
 
 ## Installation sous Windows
+
 
 L’exécution officielle a utilisé Python **3.14.0**. Les versions des bibliothèques sont conservées dans les rapports ; `requirements.txt` contient les dépendances directes sans verrouillage de versions.
 
@@ -80,7 +83,7 @@ python -m pip install -r requirements.txt
 python -B -m unittest discover -s tests -v
 ```
 
-Si l’activation PowerShell est indisponible, utiliser directement `.\.venv\Scripts\python.exe` à la place de `python`. La collecte et l’application demandent une webcam et une session graphique ; les tests utilisent des images synthétiques temporaires et une webcam simulée. Les quatre fichiers de `tests/` contiennent **79 méthodes de test**. Leur réussite est consignée dans un rapport antérieur ; ces tests n’ont pas été réexécutés pendant la présente préparation du README.
+Si l’activation PowerShell est indisponible, utiliser directement `.\.venv\Scripts\python.exe` à la place de `python`. La collecte et l’application demandent une webcam et une session graphique ; les tests utilisent des images synthétiques temporaires et une webcam simulée. Les quatre fichiers de `tests/` contiennent **79 méthodes de test**. Les **79 tests ont été réexécutés avec succès** lors de la préparation de cette publication. Ils ne constituent pas un test matériel de la webcam.
 
 ## Dataset et collecte
 
@@ -95,7 +98,9 @@ Le dataset officiel contient **921 images réelles**, organisées en cinq dossie
 
 Les exigences officielles sont au moins 50 images par geste/participant et deux sessions par participant. L’objectif d’organisation de 25 images par geste/session est également atteint : **30/30 quotas**. Les 102 images P01 sans session prouvée restent au train, sans session inventée. Les 250 images synthétiques présentes localement sont exclues du corpus officiel.
 
-Le dataset et son manifeste sont privés. Après un clone, ils doivent être fournis séparément avec l’accord des participants ; aucun téléchargement automatique n’est prévu.
+Le dépôt inclut les 921 silhouettes réelles et `dataset/provenance.csv`, limité aux mêmes 921 fichiers. Les champs de provenance et les sessions inconnues sont conservés. Les 250 images synthétiques présentes dans la copie de travail locale restent exclues de Git. La sélection publique des PNG est explicite dans `.gitignore`. Une nouvelle collecte nécessitera une révision volontaire de cette sélection avant publication.
+
+Les empreintes des images, du manifeste, des modèles figurent dans [metadata/sha256_publication.csv](metadata/sha256_publication.csv). La [provenance de publication](metadata/provenance_publication.json) relie le manifeste public au manifeste original. Les métadonnées d’entraînement conservent l’empreinte du manifeste utilisé à cette époque, qui comprenait aussi les lignes synthétiques exclues du fit.
 
 Pour constituer un nouveau corpus, par exemple :
 
@@ -116,7 +121,7 @@ python -B -c "from collect_data import verify_dataset; r = verify_dataset('datas
 
 Le CLI `python collect_data.py --verify --strict` existe aussi, mais **réécrit le manifeste et produit des rapports**. Il ne convient pas à un audit strictement en lecture seule du corpus figé.
 
-Une galerie locale peut être produite par `python inspect_dataset.py --dataset dataset --output results/inspection_gallery.html`. Elle nécessite les images privées ; ses décisions sont destinées à l’inspection humaine, sans correction automatique des silhouettes.
+Une galerie locale peut être produite par `python inspect_dataset.py --dataset dataset --output results/inspection_gallery.html`. Elle utilise les images du dataset ; ses décisions sont destinées à l’inspection humaine, sans correction automatique des silhouettes.
 
 ## Entraînement des quatre configurations
 
@@ -160,7 +165,7 @@ Le temps inclut l’extraction des features et une prédiction unitaire sur silh
 - [Prédictions individuelles](results/predictions_evaluation_officiel.csv).
 - [Métadonnées d’évaluation publiables](docs/metadata_evaluation_publiques.json).
 
-Le CLI existant peut réévaluer un modèle fourni localement dans un dossier distinct :
+La commande minimale valide est `python evaluate.py --model models/M4.joblib`. Elle utilise P03 par défaut et écrit dans `results/` par défaut. Pour conserver les résultats officiels, utiliser un dossier de reproduction distinct :
 
 ```powershell
 python evaluate.py --model models/M4.joblib --participant-test participant_03 --results results/reproduction/M4
@@ -170,7 +175,7 @@ Il affiche les métriques et génère une matrice ainsi que des exemples d’err
 
 ## Application temps réel
 
-M3 est utilisé par défaut, avec le fichier local `models/M3.joblib` fourni séparément :
+M3 est utilisé par défaut, avec le fichier `models/M3.joblib` inclus dans le dépôt :
 
 ```powershell
 python app.py --camera 0
@@ -196,7 +201,7 @@ L’opening est recalculé à partir du masque brut avec le même noyau, uniquem
 
 Sans calibration ou pendant une erreur de lecture, le diagnostic l’indique explicitement et ne présente pas les anciens masques comme une nouvelle mesure. **`b`**, **`s`** et **`q`** gardent leur comportement. La touche `s` sauvegarde toujours les vues habituelles ; ce mode n’enregistre pas automatiquement les fenêtres de diagnostic ni les données intermédiaires.
 
-Un clone sans modèle ne peut pas lancer la reconnaissance. Voir [models/README.md](models/README.md) pour les artefacts attendus et leur accès privé.
+Les quatre modèles sont inclus dans le dépôt. Voir [models/README.md](models/README.md) pour leurs caractéristiques et leurs empreintes. Charger uniquement des fichiers joblib provenant d’une source de confiance.
 
 ## Limites
 
@@ -223,11 +228,11 @@ Un clone sans modèle ne peut pas lancer la reconnaissance. Voir [models/README.
 - Le rapport académique est conservé localement pour une remise séparée via Google Classroom.
 - Dépôt : [Aymane-Oua/hand-gesture-recognition-classical-cv](https://github.com/Aymane-Oua/hand-gesture-recognition-classical-cv).
 
-Aucun fichier de licence n’est actuellement fourni ; les conditions de redistribution du code restent à préciser. L’équipe a autorisé la publication des images et silhouettes utiles à la documentation et aux résultats. Le dataset complet et les modèles binaires restent distribués séparément.
+Aucun fichier de licence n’est actuellement fourni ; les conditions de redistribution du code restent à préciser. L’équipe a autorisé la publication des images et silhouettes utiles à la documentation et aux résultats. La présente préparation inclut les 921 silhouettes réelles et les quatre modèles officiels pour leur publication demandée par l’équipe.
 
 ## Politique Git
 
-Le dépôt publie le code, les tests, la documentation technique, les résultats expérimentaux, les CSV, les matrices de confusion et les aperçus de silhouettes autorisés. Le rapport académique complet (MD, DOCX et PDF) est réservé à la remise via Google Classroom et ne doit pas être ajouté à un commit GitHub. Le dataset complet, les modèles binaires, les environnements, les secrets locaux, les captures de diagnostic et les archives de sauvegarde sont ignorés par Git.
+Le dépôt publie le code, les tests, la documentation technique, les résultats expérimentaux, les CSV, les matrices de confusion et les aperçus de silhouettes autorisés. Le rapport académique complet (MD, DOCX et PDF) est réservé à la remise via Google Classroom et ne doit pas être ajouté à un commit GitHub. Les 921 images réelles, leur manifeste et M1–M4 sont autorisés explicitement par `.gitignore`. Les synthétiques, environnements, secrets locaux, captures de diagnostic, sauvegardes et audits internes restent ignorés. La démonstration vidéo reste locale.
 
 Les rapports historiques restent inchangés. Leurs liens vers des images privées peuvent ne pas fonctionner sur GitHub. Les documents contenant des chemins personnels restent locaux ; une copie d’évaluation sans chemins machine est fournie dans `docs/`. Les détails de la sélection sont dans l’audit Git.
 
